@@ -1,0 +1,69 @@
+<?php
+$tools = [
+    [
+        'slug' => 'weight',
+        'title' => 'Section Weight',
+        'short' => 'Mass and area for steel and aluminium sections.',
+        'icon' => 'weight',
+    ],
+    [
+        'slug' => 'unit-converter',
+        'title' => 'Unit Converter',
+        'short' => 'Convert engineering units quickly.',
+        'icon' => 'convert',
+    ],
+    [
+        'slug' => 'glass-u-value',
+        'title' => 'Glass U-Value',
+        'short' => 'Centre-of-glass U-value to EN 673.',
+        'icon' => 'thermal',
+    ],
+    [
+        'slug' => 'glass-strength',
+        'title' => 'Glass Strength',
+        'short' => 'Preliminary stress and deflection check.',
+        'icon' => 'glass',
+    ],
+    [
+        'slug' => 'merge-pdf',
+        'title' => 'Merge PDF',
+        'short' => 'Combine PDF files in your browser.',
+        'icon' => 'pdf',
+    ],
+    [
+        'slug' => 'glass-stc',
+        'title' => 'Glass STC',
+        'short' => 'Indicative acoustic rating for glass.',
+        'icon' => 'sound',
+    ],
+    [
+        'slug' => 'thermal-movement',
+        'title' => 'Thermal Movement',
+        'short' => 'Expansion and contraction of materials.',
+        'icon' => 'expand',
+    ],
+    [
+        'slug' => 'shgc-vlt',
+        'title' => 'SHGC / Visible Light',
+        'short' => 'Typical solar and daylight performance.',
+        'icon' => 'sun',
+    ],
+];
+
+function tool_icon(string $name): string
+{
+    $paths = [
+        'weight' => '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v3"/><path d="M10.5 15h3"/>',
+        'convert' => '<path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/>',
+        'thermal' => '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0Z"/><path d="M12 9v6"/>',
+        'glass' => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+        'pdf' => '<path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v5h5"/><path d="M9.5 13h5"/><path d="M9.5 16h5"/>',
+        'sound' => '<path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+        'expand' => '<path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/>',
+        'sun' => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/>',
+    ];
+
+    $path = $paths[$name] ?? $paths['glass'];
+
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $path . '</svg>';
+}
