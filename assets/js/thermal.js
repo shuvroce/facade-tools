@@ -30,7 +30,7 @@
         subEl.textContent = T.fmt(length, 2) + " m at ΔT " + T.fmt(dt, 1) + " K";
 
         kv.innerHTML = [
-            ["Coefficient α", T.fmt(alpha * 1e6, 3) + " × 10⁻⁶ /K"],
+            ["Coefficient, α", T.fmt(alpha * 1e6, 3) + " × 10⁻⁶ /K"],
             ["Strain", T.fmt(microstrain, 1) + " µε"],
             ["Movement per metre", T.fmt(alpha * 1000 * dt, 3) + " mm/m"]
         ].map(function (row) {
@@ -57,8 +57,8 @@
         setTimeout(function () {
             materialEl.value = "0.0000231";
             alphaEl.value = "0.0000231";
-            lengthEl.value = "3";
-            dtEl.value = "40";
+            lengthEl.value = "1";
+            dtEl.value = "30";
             calculate();
         }, 0);
     });

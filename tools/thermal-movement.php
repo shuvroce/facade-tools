@@ -28,16 +28,16 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="field">
-                        <label for="thermal-alpha">Coefficient α (1/K)</label>
+                        <label for="thermal-alpha">Coefficient, α (1/K)</label>
                         <input id="thermal-alpha" type="number" step="0.0000001" value="0.0000231">
                     </div>
                     <div class="field">
                         <label for="thermal-length">Length (m)</label>
-                        <input id="thermal-length" type="number" min="0" step="0.01" value="3">
+                        <input id="thermal-length" type="number" min="0" step="0.01" value="1">
                     </div>
                     <div class="field">
-                        <label for="thermal-dt">Temperature change ΔT (K)</label>
-                        <input id="thermal-dt" type="number" step="0.1" value="40">
+                        <label for="thermal-dt">Temperature change, ΔT (K)</label>
+                        <input id="thermal-dt" type="number" step="0.1" value="30">
                     </div>
                 </div>
                 <div class="actions">

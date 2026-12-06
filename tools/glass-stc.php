@@ -18,28 +18,28 @@ require __DIR__ . '/../includes/header.php';
             <form id="stc-form" novalidate>
                 <div class="form-grid">
                     <div class="field">
+                        <label for="stc-type">Configuration</label>
+                        <select id="stc-type">
+                            <option value="single">Single monolithic (SGU)</option>
+                            <option value="laminated">Laminated (LGU)</option>
+                            <option value="double" selected>Double glazed (DGU)</option>
+                            <option value="laminated-double">Laminated Double glazed (LDGU)</option>
+                            <option value="triple">Triple glazed (TGU)</option>
+                        </select>
+                    </div>
+                    <div class="field">
                         <label for="stc-preset">Preset</label>
                         <select id="stc-preset">
                             <option value="custom">Custom</option>
                             <option value="6-single">6 mm single</option>
                             <option value="10-single">10 mm single</option>
-                            <option value="6.38-laminated">6.38 mm laminated</option>
-                            <option value="6-12-6" selected>6 / 12 / 6</option>
-                            <option value="6-16-6">6 / 16 / 6</option>
-                            <option value="6.38-12-6">6.38 / 12 / 6</option>
-                            <option value="8-12-8">8 / 12 / 8</option>
-                            <option value="6-12-6-12-6">6 / 12 / 6 / 12 / 6</option>
-                            <option value="6-16-6-16-6">6 / 16 / 6 / 16 / 6</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="stc-type">Configuration</label>
-                        <select id="stc-type">
-                            <option value="single">Single monolithic</option>
-                            <option value="laminated">Single laminated</option>
-                            <option value="double" selected>Double glazed</option>
-                            <option value="laminated-double">Double with laminated pane</option>
-                            <option value="triple">Triple glazed</option>
+                            <option value="6.38-laminated">6 / 0.38 / 6 laminated</option>
+                            <option value="6-12-6" selected>6 / 12 / 6 DGU</option>
+                            <option value="6-16-6">6 / 16 / 6 DGU</option>
+                            <option value="6.38-12-6">(6/0.38/6) / 12 / 6 LDGU</option>
+                            <option value="8-12-8">8 / 12 / 8 DGU</option>
+                            <option value="6-12-6-12-6">6 / 12 / 6 / 12 / 6 TGU</option>
+                            <option value="6-16-6-16-6">6 / 16 / 6 / 16 / 6 TGU</option>
                         </select>
                     </div>
                 </div>

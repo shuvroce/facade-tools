@@ -18,12 +18,12 @@ require __DIR__ . '/../includes/header.php';
             <form id="strength-form" novalidate>
                 <div class="form-grid">
                     <div class="field">
-                        <label for="gs-width">Width (mm)</label>
-                        <input id="gs-width" type="number" min="1" step="1" value="1000">
-                    </div>
-                    <div class="field">
                         <label for="gs-height">Height (mm)</label>
                         <input id="gs-height" type="number" min="1" step="1" value="1500">
+                    </div>
+                    <div class="field">
+                        <label for="gs-width">Width (mm)</label>
+                        <input id="gs-width" type="number" min="1" step="1" value="1000">
                     </div>
                     <div class="field">
                         <label for="gs-thickness">Glass thickness (mm)</label>

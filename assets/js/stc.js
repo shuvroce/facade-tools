@@ -13,32 +13,32 @@
         },
         laminated: {
             fields: [
-                ["t1", "Glass ply thickness (mm)", "number", 6],
+                ["t1", "Thickness of each ply (mm)", "number", 6],
                 ["interlayer", "Interlayer (mm)", "interlayer", 0.38]
             ]
         },
         double: {
             fields: [
                 ["t1", "Pane 1 (mm)", "number", 6],
-                ["t2", "Pane 2 (mm)", "number", 6],
-                ["gap1", "Cavity (mm)", "number", 12]
+                ["gap1", "Gap (mm)", "number", 12],
+                ["t2", "Pane 2 (mm)", "number", 6]
             ]
         },
         "laminated-double": {
             fields: [
-                ["t1", "Laminated ply thickness (mm)", "number", 6],
+                ["t1", "Thickness of each ply (mm)", "number", 6],
                 ["interlayer", "Interlayer (mm)", "interlayer", 0.38],
-                ["t2", "Pane 2 (mm)", "number", 6],
-                ["gap1", "Cavity (mm)", "number", 12]
+                ["gap1", "Gap (mm)", "number", 12],
+                ["t2", "Pane 2 (mm)", "number", 6]
             ]
         },
         triple: {
             fields: [
                 ["t1", "Pane 1 (mm)", "number", 6],
+                ["gap1", "Gap 1 (mm)", "number", 12],
                 ["t2", "Pane 2 (mm)", "number", 6],
-                ["t3", "Pane 3 (mm)", "number", 6],
-                ["gap1", "Cavity 1 (mm)", "number", 12],
-                ["gap2", "Cavity 2 (mm)", "number", 12]
+                ["gap2", "Gap 2 (mm)", "number", 12],
+                ["t3", "Pane 3 (mm)", "number", 6]
             ]
         }
     };
