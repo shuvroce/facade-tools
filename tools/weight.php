@@ -20,17 +20,16 @@ require __DIR__ . '/../includes/header.php';
                     <div class="field full">
                         <label for="shape">Section type</label>
                         <select id="shape">
-                            <option value="ih">I / H section</option>
+                            <option value="iw">I / W section</option>
                             <option value="rhs">RHS / SHS</option>
-                            <option value="chs">CHS / pipe</option>
-                            <option value="angle-equal">Equal angle</option>
-                            <option value="angle-unequal">Unequal angle</option>
+                            <option value="chs">CHS / Pipe</option>
+                            <option value="angle">Angle</option>
                             <option value="channel">Channel</option>
-                            <option value="tee">T section</option>
-                            <option value="flat">Flat bar / plate</option>
-                            <option value="round-bar">Round bar</option>
-                            <option value="square-bar">Square bar</option>
-                            <option value="custom">Custom area</option>
+                            <option value="tee">T Section</option>
+                            <option value="flat">Flat Bar / Plate</option>
+                            <option value="round-bar">Round Bar</option>
+                            <option value="rect-bar">Rectangular Bar</option>
+                            <option value="custom">Custom Area</option>
                         </select>
                     </div>
                 </div>
@@ -43,7 +42,7 @@ require __DIR__ . '/../includes/header.php';
                         <select id="material">
                             <option value="7850">Steel</option>
                             <option value="7930">Stainless steel</option>
-                            <option value="2700">Aluminium</option>
+                            <option value="2710">Aluminium</option>
                             <option value="2500">Glass</option>
                             <option value="0">Custom</option>
                         </select>
@@ -54,7 +53,7 @@ require __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="field">
                         <label for="length">Length (m)</label>
-                        <input id="length" type="number" min="0" step="0.01" value="6">
+                        <input id="length" type="number" min="0" step="0.01" value="1">
                     </div>
                     <div class="field">
                         <label for="qty">Quantity</label>

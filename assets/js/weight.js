@@ -11,70 +11,65 @@
     const formEl = T.$("#weight-form");
 
     const SHAPES = {
-        ih: {
+        iw: {
             fields: [
-                ["h", "Depth h", "mm", 200],
-                ["b", "Flange width b", "mm", 100],
-                ["tw", "Web thickness tw", "mm", 5.6],
-                ["tf", "Flange thickness tf", "mm", 8.5]
+                ["h", "Depth, h", "mm", 200],
+                ["b", "Flange width, b", "mm", 100],
+                ["tw", "Web thickness, tw", "mm", 5.6],
+                ["tf", "Flange thickness, tf", "mm", 8.5]
             ]
         },
         rhs: {
             fields: [
-                ["h", "Height h", "mm", 100],
-                ["b", "Width b", "mm", 50],
-                ["t", "Wall thickness t", "mm", 3]
+                ["h", "Height, h", "mm", 100],
+                ["b", "Width, b", "mm", 50],
+                ["t", "Wall thickness, t", "mm", 3]
             ]
         },
         chs: {
             fields: [
-                ["d", "Outside diameter D", "mm", 114.3],
-                ["t", "Wall thickness t", "mm", 4]
+                ["d", "Outside diameter, D", "mm", 114.3],
+                ["t", "Wall thickness, t", "mm", 4]
             ]
         },
-        "angle-equal": {
+        "angle": {
             fields: [
-                ["a", "Leg length a", "mm", 50],
-                ["t", "Thickness t", "mm", 5]
-            ]
-        },
-        "angle-unequal": {
-            fields: [
-                ["a", "Long leg a", "mm", 75],
-                ["b", "Short leg b", "mm", 50],
-                ["t", "Thickness t", "mm", 6]
+                ["a", "Long leg, a", "mm", 75],
+                ["b", "Short leg, b", "mm", 50],
+                ["t", "Thickness, t", "mm", 6]
             ]
         },
         channel: {
             fields: [
-                ["h", "Depth h", "mm", 150],
-                ["b", "Flange width b", "mm", 75],
-                ["tw", "Web thickness tw", "mm", 6],
-                ["tf", "Flange thickness tf", "mm", 9]
+                ["h", "Depth, h", "mm", 150],
+                ["b", "Flange width, b", "mm", 75],
+                ["tw", "Web thickness, tw", "mm", 6],
+                ["tf", "Flange thickness, tf", "mm", 9]
             ]
         },
         tee: {
             fields: [
-                ["h", "Depth h", "mm", 100],
-                ["b", "Flange width b", "mm", 100],
-                ["tw", "Web thickness tw", "mm", 8],
-                ["tf", "Flange thickness tf", "mm", 10]
+                ["h", "Depth, h", "mm", 100],
+                ["b", "Flange width, b", "mm", 100],
+                ["tw", "Web thickness, tw", "mm", 8],
+                ["tf", "Flange thickness, tf", "mm", 10]
             ]
         },
         flat: {
             fields: [
-                ["b", "Width b", "mm", 100],
-                ["t", "Thickness t", "mm", 10]
+                ["b", "Width, b", "mm", 100],
+                ["t", "Thickness, t", "mm", 10]
             ]
         },
         "round-bar": {
             fields: [
-                ["d", "Diameter d", "mm", 25]
+                ["d", "Diameter, d", "mm", 25]
             ]
         },
-        "square-bar": {
+        "rect-bar": {
             fields: [
-                ["a", "Side a", "mm", 25]
+                ["a", "Side a", "mm", 50],
+                ["b", "Side b", "mm", 25]
             ]
         },
         custom: {
@@ -94,7 +89,7 @@
     }
 
     function renderShape() {
-        const config = SHAPES[shapeEl.value] || SHAPES.ih;
+        const config = SHAPES[shapeEl.value] || SHAPES.iw;
         fieldsEl.innerHTML = config.fields.map(fieldHtml).join("");
         fieldsEl.querySelectorAll("input").forEach(function (input) {
             input.addEventListener("input", calculate);
@@ -110,7 +105,7 @@
         const shape = shapeEl.value;
         if (shape === "custom") return value("area");
 
-        if (shape === "ih") {
+        if (shape === "iw") {
             const h = value("h"), b = value("b"), tw = value("tw"), tf = value("tf");
             if (h <= 2 * tf || b <= 0 || tw <= 0 || tf <= 0) return NaN;
             return 2 * b * tf + (h - 2 * tf) * tw;
@@ -125,12 +120,7 @@
             if (d <= 2 * t) return NaN;
             return Math.PI / 4 * (d * d - (d - 2 * t) * (d - 2 * t));
         }
-        if (shape === "angle-equal") {
-            const a = value("a"), t = value("t");
-            if (a <= t) return NaN;
-            return (2 * a - t) * t;
-        }
-        if (shape === "angle-unequal") {
+        if (shape === "angle") {
             const a = value("a"), b = value("b"), t = value("t");
             if (a <= 0 || b <= 0 || t <= 0) return NaN;
             return (a + b - t) * t;
@@ -138,7 +128,7 @@
         if (shape === "channel") {
             const h = value("h"), b = value("b"), tw = value("tw"), tf = value("tf");
             if (h <= 2 * tf || b <= 0 || tw <= 0 || tf <= 0) return NaN;
-            return h * tw + 2 * b * tf;
+            return h * tw + 2 * (b - tw) * tf;
         }
         if (shape === "tee") {
             const h = value("h"), b = value("b"), tw = value("tw"), tf = value("tf");
@@ -155,10 +145,10 @@
             if (d <= 0) return NaN;
             return Math.PI * d * d / 4;
         }
-        if (shape === "square-bar") {
-            const a = value("a");
-            if (a <= 0) return NaN;
-            return a * a;
+        if (shape === "rect-bar") {
+            const a = value("a"), b = value("b");
+            if (a <= 0 || b <= 0) return NaN;
+            return a * b;
         }
         return NaN;
     }
@@ -179,7 +169,6 @@
             return;
         }
 
-        const areaCm2 = area / 100;
         const massPerM = area * 1e-6 * density;
         const pieceLength = Number.isFinite(length) && length > 0 ? length : 0;
         const quantity = Number.isFinite(qty) && qty > 0 ? qty : 0;
@@ -191,10 +180,9 @@
 
         kv.innerHTML = [
             ["Area", T.fmt(area, 1) + " mm²"],
-            ["Area", T.fmt(areaCm2, 3) + " cm²"],
             ["Mass per metre", T.fmt(massPerM, 3) + " kg/m"],
             ["Mass per piece", T.fmt(massPerPiece, 2) + " kg"],
-            ["Density", T.fmt(density, 0) + " kg/m³"]
+            // ["Density", T.fmt(density, 0) + " kg/m³"]
         ].map(function (row) {
             return '<div class="kv-row"><span class="k">' + row[0] + '</span><span class="v">' + row[1] + "</span></div>";
         }).join("");
@@ -219,10 +207,10 @@
 
     formEl.addEventListener("reset", function () {
         setTimeout(function () {
-            shapeEl.value = "ih";
+            shapeEl.value = "iw";
             materialEl.value = "7850";
             densityEl.value = "7850";
-            lengthEl.value = "6";
+            lengthEl.value = "1";
             qtyEl.value = "1";
             renderShape();
         }, 0);
