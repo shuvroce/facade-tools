@@ -48,11 +48,18 @@ $tools = [
         'short' => 'Typical solar and daylight performance.',
         'icon' => 'sun',
     ],
+    [
+        'slug' => 'rajuk-far',
+        'title' => 'RAJUK FAR',
+        'short' => 'Estimate residential floor area under RAJUK rules.',
+        'icon' => 'building',
+    ]
 ];
 
 function tool_icon(string $name): string
 {
     $paths = [
+        'building' => '<path d="M3 21h18M6 21V3h12v18M9 7h6M9 11h6M9 15h6M10 21v-3h4v3"/>',
         'weight' => '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v3"/><path d="M10.5 15h3"/>',
         'convert' => '<path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/>',
         'thermal' => '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0Z"/><path d="M12 9v6"/>',
