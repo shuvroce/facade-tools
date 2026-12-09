@@ -4,6 +4,7 @@
     const T = window.T;
     const form = T.$("#strength-form");
     const status = T.$("#gs-status");
+    const download = T.$("#gs-download-report");
     const configurations = {
         mono: [false], lam: [true], double: [false, false],
         "outer-lam": [true, false], "inner-lam": [false, true], "both-lam": [true, true]
@@ -12,8 +13,12 @@
     const limits = { b60: 60, b90: 90, l175: 175 };
     let worker;
     let calculationTimer;
+    let report;
+    let exporting = false;
 
     function show(message, style = "neutral", result = "—", detail = "", rows = "") {
+        report = null;
+        download.disabled = true;
         status.className = "status " + style;
         status.textContent = message;
         T.setText("gs-result", result);
@@ -65,21 +70,27 @@
         const direction = input.panes.length === 2 ? (specified.direction > 0 ? ", inward wind" : ", suction") : "";
         const governing = (input.panes.length === 2 ? ["Outer lite", "Inner lite"][specified.pane] : "Glass lite") +
             (input.panes[specified.pane].plies.length === 2 ? ", ply " + (specified.ply + 1) : "") + direction;
-        const rows = row("Design wind pressure (1.6W)", format(1.6 * input.wind, "kPa")) +
-            row("Deflection wind pressure (0.7W)", format(0.7 * input.wind, "kPa")) +
-            row("Breakage probability at design wind", T.sig(specified.probability, 4)) +
-            row("Governing at design wind", governing) +
-            row("Resistance check", strengthPass ? "Within 0.008 breakage criterion" : "Exceeds 0.008 breakage criterion") +
-            row("Centre deflection limit", format(available, "mm")) +
-            row("Deflection check", deflectionPass ? "Within limit" : "Exceeds limit") +
-            deflections.map((deflection, i) => {
+        const rows = [
+            ["Design wind pressure (1.6W)", format(1.6 * input.wind, "kPa")],
+            ["Deflection wind pressure (0.7W)", format(0.7 * input.wind, "kPa")],
+            ["Breakage probability at design wind", T.sig(specified.probability, 4)],
+            ["Governing at design wind", governing],
+            ["Resistance check", strengthPass ? "Within 0.008 breakage criterion" : "Exceeds 0.008 breakage criterion"],
+            ["Centre deflection limit", format(available, "mm")],
+            ["Deflection check", deflectionPass ? "Within limit" : "Exceeds limit"],
+            ...deflections.flatMap((deflection, i) => {
                 const lite = input.panes.length === 2 ? ["Outer lite", "Inner lite"][i] : "Glass lite";
-                return row(lite + " centre deflection", format(deflection, "mm")) +
-                    row(lite + " thickness for deflection", format(sections[i].deflection, "mm"));
-            }).join("");
-        show(ok ? "Within wind check limits" : "Exceeds wind check limits", ok ? "good" : "bad",
-            (capped ? "≥ " : "") + T.fmt(resistance, 2),
-            "ASTM E1300-24 §7.3 · 3 s wind · Four-edge support", rows);
+                return [[lite + " centre deflection", format(deflection, "mm")],
+                    [lite + " thickness for deflection", format(sections[i].deflection, "mm")]];
+            })
+        ];
+        const outcome = ok ? "Within wind check limits" : "Exceeds wind check limits";
+        const resistanceText = T.fmt(resistance, 2);
+        show(outcome, ok ? "good" : "bad", (capped ? "≥ " : "") + resistanceText,
+            "ASTM E1300-24 §7.3 · 3 s wind · Four-edge support",
+            rows.map(([label, value]) => row(label, value)).join(""));
+        report = { input, limit, outcome, ok, rows, resistanceText, capped, date: new Date() };
+        download.disabled = exporting;
     }
 
     function calculate() {
@@ -140,7 +151,26 @@
     form.addEventListener("reset", () => {
         clearTimeout(calculationTimer);
         stop();
+        show("Updating…");
         calculationTimer = setTimeout(calculate, 0);
+    });
+    download.addEventListener("click", async () => {
+        if (!report || exporting) return;
+        const current = report;
+        const details = Object.fromEntries(["project", "panel", "location", "preparer"].map((key) =>
+            [key, T.val("gs-report-" + key).trim()]));
+        exporting = true;
+        download.disabled = true;
+        try {
+            const blob = await window.createGlassReport(current, details);
+            const panel = details.panel.replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "");
+            if (current === report) T.download(blob, "glass-design-check" + (panel ? "-" + panel : "") + ".pdf");
+        } catch {
+            T.toast("The report could not be generated. Try again.");
+        } finally {
+            exporting = false;
+            download.disabled = !report;
+        }
     });
     calculate();
 })();

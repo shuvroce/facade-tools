@@ -107,9 +107,25 @@ require __DIR__ . '/../includes/header.php';
             <div id="gs-kv"></div>
             <p class="note">Wind-only check for rectangular, four-edge-supported glazing. The resistance check uses the ASTM allowance for omitting cavity temperature and atmospheric pressure changes. Verify supported-edge stiffness and glass retention separately.</p>
             <p class="note"><a href="https://store.astm.org/standards/e1300">ASTM E1300-24 §7.3, Annex A2 and Appendix X9</a></p>
+            <details>
+                <summary class="report-details">Report details</summary>
+                <div class="form-grid" id="gs-report-details">
+                    <?php foreach (['project' => 'Project name', 'panel' => 'Panel reference', 'location' => 'Location', 'preparer' => 'Prepared by'] as $key => $label): ?>
+                        <div class="field">
+                            <label for="gs-report-<?= $key ?>"><?= $label ?></label>
+                            <input id="gs-report-<?= $key ?>" type="text" maxlength="100">
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </details>
+            <div class="actions" style="justify-content: flex-end">
+                <button class="btn secondary" type="button" id="gs-download-report" disabled>Download Report</button>
+            </div>
         </div>
     </aside>
 </div>
 
+<script src="/assets/js/lib/pdf-lib.min.js" defer></script>
+<script src="/assets/js/glass-report.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-report.js') ?>" defer></script>
 <script src="/assets/js/glass-strength.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-strength.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
