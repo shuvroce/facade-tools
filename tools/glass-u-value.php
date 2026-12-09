@@ -6,7 +6,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
     <span class="eyebrow">Tool</span>
     <h1>Glass U-Value</h1>
-    <p>Centre-of-glass thermal transmittance for double and triple glazing using EN 673.</p>
+    <p>Centre-of-glass thermal transmittance estimate for vertical double and triple glazing.</p>
 </section>
 
 <div class="tool-layout">
@@ -105,10 +105,10 @@ require __DIR__ . '/../includes/header.php';
                 <h3>Cavities</h3>
                 <div id="u-cavities"></div>
             </div>
-            <p class="note" style="margin-top:14px">EN 673 centre-of-glass value. Frame, spacer and edge effects are excluded.</p>
+            <p class="note" style="margin-top:14px">Uses EN 673:2011 reference conditions for vertical glazing and pure gas fills. Low-E assumes one coated face per cavity at the entered corrected emissivity. Frame, spacer and edge effects are excluded. <a href="https://files.stroyinf.ru/Data/704/70428.pdf#page=14">EN 673:2011 reference method</a></p>
         </div>
     </aside>
 </div>
 
-<script src="/assets/js/glass-u.js" defer></script>
+<script src="/assets/js/glass-u.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-u.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

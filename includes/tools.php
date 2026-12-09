@@ -15,7 +15,7 @@ $tools = [
     [
         'slug' => 'glass-u-value',
         'title' => 'Glass U-Value',
-        'short' => 'Centre-of-glass U-value to EN 673.',
+        'short' => 'Centre-of-glass U-value using EN 673:2011 reference conditions.',
         'icon' => 'thermal',
     ],
     [
@@ -33,7 +33,7 @@ $tools = [
     [
         'slug' => 'glass-stc',
         'title' => 'Glass STC',
-        'short' => 'Indicative acoustic rating for glass.',
+        'short' => 'Published laboratory STC ratings for tested glazing.',
         'icon' => 'sound',
     ],
     [

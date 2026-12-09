@@ -19,7 +19,7 @@
     const GASES = {
         air: { rho: 1.232, mu: 1.761e-5, lambda: 0.02496, cp: 1008 },
         argon: { rho: 1.699, mu: 2.164e-5, lambda: 0.01684, cp: 519 },
-        krypton: { rho: 3.560, mu: 2.339e-5, lambda: 0.00900, cp: 245 },
+        krypton: { rho: 3.560, mu: 2.400e-5, lambda: 0.00900, cp: 245 },
         xenon: { rho: 5.689, mu: 2.226e-5, lambda: 0.00529, cp: 161 }
     };
 
@@ -88,8 +88,8 @@
 
         for (let iter = 0; iter < 40; iter++) {
             cavities = spaces.map(function (width, index) {
-                const eps1 = 0.89;
-                const eps2 = lowe ? epsCoat : 0.89;
+                const eps1 = 0.837;
+                const eps2 = lowe ? epsCoat : 0.837;
                 const hr = 4 * sigma * Math.pow(Tm, 3) / (1 / eps1 + 1 / eps2 - 1);
                 const hg = gasConductance(width / 1000, deltaT[index], gas);
                 const hs = hr + hg;
@@ -105,12 +105,12 @@
 
         const glassR = thicknesses.reduce(function (sum, t) { return sum + (t / 1000) / 1.0; }, 0);
         const cavityR = cavities.reduce(function (sum, cavity) { return sum + cavity.r; }, 0);
-        const totalR = 1 / 25 + glassR + cavityR + 1 / 8;
+        const totalR = 1 / 25 + glassR + cavityR + 1 / 7.7;
         const uValue = 1 / totalR;
         const totalThickness = thicknesses.reduce(function (a, b) { return a + b; }, 0) +
             spaces.reduce(function (a, b) { return a + b; }, 0);
 
-        resultEl.textContent = T.fmt(uValue, 3);
+        resultEl.textContent = uValue.toFixed(1);
         subEl.textContent = thicknesses.join(" / ") + " mm glass · " + spaces.join(" / ") + " mm " + gas +
             (lowe ? " · low-E" : "");
 

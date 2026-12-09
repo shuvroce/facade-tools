@@ -8,18 +8,21 @@
     const uEl = T.$("#shgc-u");
     const formEl = T.$("#shgc-form");
 
+    const clearFloat = {
+        url: "https://www.guardianglass.com/content/dam/guardianindustriesholdings/collateral/apac/Leaflet_product_clearfloat_EN_TH_0620.pdf#page=1",
+        label: "Guardian Clear Float, NFRC 2010"
+    };
+    const insulatingGlass = {
+        url: "https://www.guardianglass.com/us/en/why-glass/build-with-glass/glass-functions/glass-with-high-light-transmission-for-high-visibility",
+        label: "Guardian high-transmission glazing data"
+    };
     const PRESETS = {
-        "custom": { label: "Custom values", vlt: 0.70, shgc: 0.40, u: 1.6 },
-        "clear-6": { label: "Clear monolithic 6 mm", vlt: 0.88, shgc: 0.82, u: 5.8 },
-        "bronze-6": { label: "Bronze tinted 6 mm", vlt: 0.55, shgc: 0.62, u: 5.8 },
-        "grey-6": { label: "Grey tinted 6 mm", vlt: 0.43, shgc: 0.55, u: 5.8 },
-        "green-6": { label: "Green tinted 6 mm", vlt: 0.73, shgc: 0.68, u: 5.8 },
-        "lam-clear": { label: "Clear laminated 6.38 mm", vlt: 0.85, shgc: 0.75, u: 5.7 },
-        "clear-double": { label: "Clear double 6 / 12 / 6", vlt: 0.78, shgc: 0.70, u: 2.8 },
-        "lowe-double": { label: "Low-E double 6 / 12 / 6", vlt: 0.70, shgc: 0.40, u: 1.6 },
-        "lowe-argon-double": { label: "Low-E argon double 6 / 16 / 6", vlt: 0.70, shgc: 0.38, u: 1.3 },
-        "solar-double": { label: "Solar control double 6 / 12 / 6", vlt: 0.40, shgc: 0.25, u: 1.5 },
-        "lowe-triple": { label: "Low-E argon triple 6 / 12 / 6 / 12 / 6", vlt: 0.65, shgc: 0.30, u: 0.8 }
+        custom: { label: "Custom values" },
+        "clear-3": { label: "Guardian Clear Float, 3 mm", vlt: 0.90, shgc: 0.87, u: 5.8, source: clearFloat },
+        "clear-6": { label: "Guardian Clear Float, 6 mm", vlt: 0.89, shgc: 0.82, u: 5.7, source: clearFloat },
+        "clear-12": { label: "Guardian Clear Float, 12 mm", vlt: 0.87, shgc: 0.74, u: 5.5, source: clearFloat },
+        "clear-double": { label: "Guardian clear / 12.7 mm argon / clear (6 mm lites)", vlt: 0.80, shgc: 0.74, u: 0.47 * 5.678263, source: insulatingGlass },
+        "sn68-double": { label: "Guardian SN 68 on clear / 12.7 mm argon / clear (6 mm lites)", vlt: 0.68, shgc: 0.37, u: 0.25 * 5.678263, source: insulatingGlass }
     };
 
     function fillPresets() {
@@ -29,6 +32,10 @@
     }
 
     function setValues(preset) {
+        if (!preset.source) {
+            calculate();
+            return;
+        }
         vltEl.value = preset.vlt;
         shgcEl.value = preset.shgc;
         uEl.value = preset.u;
@@ -42,6 +49,12 @@
         const resultEl = T.$("#shgc-result");
         const subEl = T.$("#shgc-sub");
         const kv = T.$("#shgc-kv");
+        const source = T.$("#shgc-source");
+        const preset = PRESETS[presetEl.value];
+        source.hidden = !preset.source;
+        source.textContent = preset.source ? preset.source.label : "";
+        if (preset.source) source.href = preset.source.url;
+        else source.removeAttribute("href");
 
         if (![vlt, shgc, u].every(function (v) { return Number.isFinite(v); }) ||
             vlt < 0 || vlt > 1 || shgc < 0 || shgc > 1 || u <= 0) {
@@ -59,7 +72,7 @@
             ["Visible light transmission", T.fmt(vlt * 100, 1) + " %"],
             ["Shading coefficient", T.fmt(sc, 2)],
             ["U-value", T.fmt(u, 2) + " W/m²·K"],
-            ["VLT / SHGC ratio", T.fmt(vlt / shgc, 2)]
+            ["Light-to-solar gain (VLT / SHGC)", shgc > 0 ? T.fmt(vlt / shgc, 2) : "Undefined"]
         ].map(function (row) {
             return '<div class="kv-row"><span class="k">' + row[0] + '</span><span class="v">' + row[1] + "</span></div>";
         }).join("");

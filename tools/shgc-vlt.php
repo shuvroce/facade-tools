@@ -6,7 +6,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
     <span class="eyebrow">Tool</span>
     <h1>SHGC / Visible Light</h1>
-    <p>Typical solar heat gain, visible light transmission and shading coefficient for common glazing.</p>
+    <p>Compare published glazing performance or enter values from a project datasheet.</p>
 </section>
 
 <div class="tool-layout">
@@ -50,10 +50,11 @@ require __DIR__ . '/../includes/header.php';
         </div>
         <div class="result-body">
             <div class="kv" id="shgc-kv"></div>
-            <p class="note" style="margin-top:14px">Typical values for early-stage comparison. Verify with the glass manufacturer’s datasheet.</p>
+            <p class="note"><a id="shgc-source" hidden></a></p>
+            <p class="note">Presets apply to the named glazing. The calculator uses the supplied SHGC, visible transmittance and U-value to show comparison metrics. Use the same rating basis and assembly scope when comparing products. <a href="https://www.guardianglass.com/us/en/tools-and-resources/resources/performance-value-terms">Shading coefficient and light-to-solar gain definitions</a></p>
         </div>
     </aside>
 </div>
 
-<script src="/assets/js/shgc.js" defer></script>
+<script src="/assets/js/shgc.js?v=<?= filemtime(__DIR__ . '/../assets/js/shgc.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

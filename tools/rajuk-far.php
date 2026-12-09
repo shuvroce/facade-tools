@@ -78,7 +78,7 @@ require __DIR__ . '/../includes/header.php';
                 </div>
                 <div class="actions">
                     <button class="btn" type="submit">Calculate</button>
-                    <button class="btn secondary" type="reset">Reset to demo</button>
+                    <button class="btn secondary" type="reset">Reset</button>
                 </div>
             </form>
         </div>
@@ -102,5 +102,5 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/rajuk-far.js" defer></script>
+<script src="/assets/js/rajuk-far.js?v=<?= filemtime(__DIR__ . '/../assets/js/rajuk-far.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

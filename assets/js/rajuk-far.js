@@ -106,9 +106,7 @@
         event.preventDefault();
         calculate();
     });
-    form.addEventListener("input", function () {
-        render("—", "Select Calculate to update the estimate.");
-    });
+    form.addEventListener("input", calculate);
     form.addEventListener("reset", function () {
         setTimeout(calculate, 0);
     });
