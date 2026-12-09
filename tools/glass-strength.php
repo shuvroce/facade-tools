@@ -12,7 +12,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="card">
         <div class="card-head"><h2>Panel and wind load</h2></div>
         <div class="card-body">
-            <form id="strength-form" data-worker="/assets/js/astm-glass-worker.js?v=<?= filemtime(__DIR__ . '/../assets/js/astm-glass-worker.js') ?>" novalidate>
+            <form id="strength-form" data-worker="<?= $appRoot ?>assets/js/astm-glass-worker.js?v=<?= filemtime(__DIR__ . '/../assets/js/astm-glass-worker.js') ?>" novalidate>
                 <div class="form-grid">
                     <div class="field">
                         <label for="gs-height">Length, l (mm)</label>
@@ -125,7 +125,7 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/lib/pdf-lib.min.js" defer></script>
-<script src="/assets/js/glass-report.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-report.js') ?>" defer></script>
-<script src="/assets/js/glass-strength.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-strength.js') ?>" defer></script>
+<script src="<?= $appRoot ?>assets/js/lib/pdf-lib.min.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/glass-report.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-report.js') ?>" defer></script>
+<script src="<?= $appRoot ?>assets/js/glass-strength.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-strength.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -13,22 +13,10 @@ $tools = [
         'icon' => 'weight',
     ],
     [
-        'slug' => 'unit-converter',
-        'title' => 'Unit Converter',
-        'short' => 'Convert engineering units quickly.',
-        'icon' => 'convert',
-    ],
-    [
-        'slug' => 'glass-u-value',
-        'title' => 'Glass U-Value',
-        'short' => 'Centre-of-glass U-value using EN 673:2011 reference conditions.',
-        'icon' => 'thermal',
-    ],
-    [
-        'slug' => 'glass-strength',
-        'title' => 'Glass Check',
-        'short' => 'Four-edge wind check for single, laminated and double glazing.',
-        'icon' => 'glass',
+        'slug' => 'rajuk-far',
+        'title' => 'Floor Area Ratio (FAR)',
+        'short' => 'Estimate residential floor area under RAJUK rules.',
+        'icon' => 'building',
     ],
     [
         'slug' => 'merge-pdf',
@@ -37,16 +25,22 @@ $tools = [
         'icon' => 'pdf',
     ],
     [
-        'slug' => 'glass-stc',
-        'title' => 'Glass STC',
-        'short' => 'Published laboratory STC ratings for tested glazing.',
-        'icon' => 'sound',
+        'slug' => 'glass-strength',
+        'title' => 'Glass Check',
+        'short' => 'Four-edge wind check for single, laminated and double glazing.',
+        'icon' => 'glass',
     ],
     [
-        'slug' => 'thermal-movement',
-        'title' => 'Thermal Movement',
-        'short' => 'Expansion and contraction of materials.',
-        'icon' => 'expand',
+        'slug' => 'glass-u-value',
+        'title' => 'Glass U-Value',
+        'short' => 'Centre-of-glass U-value using EN 673:2011 reference conditions.',
+        'icon' => 'thermal',
+    ],
+    [
+        'slug' => 'glass-stc',
+        'title' => 'Glass STC',
+        'short' => 'Estimate STC from glass thickness, interlayers and air gaps.',
+        'icon' => 'sound',
     ],
     [
         'slug' => 'shgc-vlt',
@@ -55,10 +49,16 @@ $tools = [
         'icon' => 'sun',
     ],
     [
-        'slug' => 'rajuk-far',
-        'title' => 'Floor Area Ratio (FAR)',
-        'short' => 'Estimate residential floor area under RAJUK rules.',
-        'icon' => 'building',
+        'slug' => 'unit-converter',
+        'title' => 'Unit Converter',
+        'short' => 'Convert engineering units quickly.',
+        'icon' => 'convert',
+    ],
+    [
+        'slug' => 'thermal-movement',
+        'title' => 'Thermal Movement',
+        'short' => 'Expansion and contraction of materials.',
+        'icon' => 'expand',
     ]
 ];
 

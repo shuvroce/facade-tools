@@ -66,5 +66,5 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/units.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/units.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

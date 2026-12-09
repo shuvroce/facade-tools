@@ -23,7 +23,7 @@
         const right = width - left;
         let logo;
         try {
-            const response = await fetch("/assets/img/logo.png");
+            const response = await fetch("../assets/img/logo.png");
             if (response.ok) logo = await pdf.embedPng(await response.arrayBuffer());
         } catch {
             // The text brand also works if the image is unavailable.

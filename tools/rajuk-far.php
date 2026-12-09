@@ -102,5 +102,5 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/rajuk-far.js?v=<?= filemtime(__DIR__ . '/../assets/js/rajuk-far.js') ?>" defer></script>
+<script src="<?= $appRoot ?>assets/js/rajuk-far.js?v=<?= filemtime(__DIR__ . '/../assets/js/rajuk-far.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

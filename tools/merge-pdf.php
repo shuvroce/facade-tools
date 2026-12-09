@@ -34,6 +34,6 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<script src="/assets/js/lib/pdf-lib.min.js" defer></script>
-<script src="/assets/js/merge-pdf.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/lib/pdf-lib.min.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/merge-pdf.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

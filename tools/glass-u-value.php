@@ -110,5 +110,5 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/glass-u.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-u.js') ?>" defer></script>
+<script src="<?= $appRoot ?>assets/js/glass-u.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-u.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -66,17 +66,6 @@
             row(headings.map(header)) + '</thead><tbody>' + rows.join("") + '</tbody></table></div>';
     }
 
-    function diagram(tall) {
-        const roof = tall
-            ? [[3, 3, 2, 3, 3], [3, 1, 1, 1, 3], [2, 1, 1, 1, 2], [3, 1, 1, 1, 3], [3, 3, 2, 3, 3]]
-            : [[3, 2, 3], [2, 1, 2], [3, 2, 3]];
-        const grid = (label, rows) => '<table class="mini-table"><caption>' + label + '</caption><tbody>' +
-            rows.map(values => row(values.map(data))).join("") + "</tbody></table>";
-        return '<div class="form-grid">' + grid("Roof plan", roof) + grid("Wall elevation", [[5, 4, 5]]) +
-            '</div><p class="note">Schematic zones. Wall corner strips and roof perimeter strips are one zone width a. ' +
-            (tall ? 'Roof corner zones extend 2a along each adjoining edge.' : 'Roof corners extend a along each adjoining edge.') + '</p>';
-    }
-
     function calculate() {
         const fields = form.elements;
         const locationSpeed = fields.location.selectedOptions[0].dataset.speed;
@@ -98,13 +87,12 @@
         const factors = valid ? buildingFactors(input) : null;
         const ready = Boolean(factors && Number.isFinite(factors.qh * (3.2 + input.internal)));
         byId("comparison").hidden = !ready;
-        byId("zones").hidden = !ready;
         if (!ready) {
             byId("status").textContent = "Enter valid dimensions, wind speed, effective area and site factors.";
-            byId("result").replaceChildren();
+            byId("zone-4").textContent = "—";
+            byId("zone-5").textContent = "—";
             byId("factors").replaceChildren();
             byId("comparison-table").replaceChildren();
-            byId("diagrams").replaceChildren();
             return;
         }
 
@@ -112,8 +100,8 @@
         byId("status").textContent = "Effective wind area: " + fmt(input.area, 3) + " m² · " +
             (tall ? "Roof-height envelope" : "BNBC Figures 6.2.11(a) and (b)");
         const selected = pressures(input.area, factors, input.internal);
-        byId("result").textContent = "Zone 4 " + signed(selected[3][1]) +
-            " kPa · Zone 5 " + signed(selected[4][1]) + " kPa";
+        byId("zone-4").textContent = signed(selected[3][1]);
+        byId("zone-5").textContent = signed(selected[4][1]);
         const comparison = areas.map(area => ({ area, values: pressures(area, factors, input.internal) }));
         const pressureRows = getValues => comparison.map(({ area, values }) =>
             row([rowHeader(area.toFixed(1)), ...getValues(values).map(value => data(signed(value)))]));
@@ -123,18 +111,17 @@
             table(["Area (m²)", "Zone 1 −", "Zone 2 −", "Zone 3 −"],
                 pressureRows(values => values.slice(0, 3).map(pair => pair[1])), "Roof pressure at roof height (kPa)");
         byId("factors").innerHTML = [
-            ["Basic wind speed", fmt(input.speed, 2) + " m/s"],
-            ["Exposure / occupancy", input.exposure + " / " + input.occupancy],
+            // ["Basic wind speed", fmt(input.speed, 2) + " m/s"],
+            // ["Exposure / occupancy", input.exposure + " / " + input.occupancy],
             ["Importance factor, I", fmt(importance, 2)],
             ["Kd / Kzt / Kh", [input.directionality, input.topography, kh].map(value => fmt(value, 3)).join(" / ")],
             ["Roof velocity pressure, qh", fmt(qh, 3) + " kPa"],
-            ["Internal coefficient, GCpi", "±" + fmt(input.internal, 3)],
+            // ["Internal coefficient, GCpi", "±" + fmt(input.internal, 3)],
             ["Internal pressure, qh × GCpi", "±" + fmt(qh * input.internal, 3) + " kPa"],
             ["Zone width, a", fmt(edge, 2) + " m"],
-            ["Minimum net design pressure", "±0.50 kPa"]
+            // ["Minimum net design pressure", "±0.50 kPa"]
         ].map(([label, value]) => '<div class="kv-row"><span class="k">' + label +
             '</span><span class="v">' + value + "</span></div>").join("");
-        byId("diagrams").innerHTML = diagram(tall);
     }
 
     form.addEventListener("input", calculate);

@@ -61,5 +61,5 @@ require __DIR__ . '/../includes/header.php';
     </aside>
 </div>
 
-<script src="/assets/js/thermal.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/thermal.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

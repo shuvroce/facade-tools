@@ -77,9 +77,15 @@ require __DIR__ . '/../includes/header.php';
         </div>
         <div class="result-body">
             <div class="kv" id="weight-kv"></div>
+            <figure id="weight-section" style="margin:16px 0 0;text-align:center" hidden>
+                <canvas id="weight-section-drawing" width="400" height="256"
+                    style="width:200px;max-width:100%;height:auto;display:block;margin:auto"
+                    role="img" aria-labelledby="weight-section-label"></canvas>
+                <figcaption class="note" id="weight-section-label"></figcaption>
+            </figure>
         </div>
     </aside>
 </div>
 
-<script src="/assets/js/weight.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/weight.js?v=<?= filemtime(__DIR__ . '/../assets/js/weight.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,6 +1,7 @@
 <?php
 $pageTitle = $pageTitle ?? 'Façade Tools';
 $activeTool = $activeTool ?? null;
+$appRoot = $activeTool ? '../' : './';
 $assetVersion = @filemtime(__DIR__ . '/../assets/css/app.css') ?: 1;
 $commonVersion = @filemtime(__DIR__ . '/../assets/js/common.js') ?: 1;
 ?>
@@ -22,28 +23,28 @@ $commonVersion = @filemtime(__DIR__ . '/../assets/js/common.js') ?: 1;
         })();
     </script>
     <title><?= htmlspecialchars($pageTitle) ?> | Arman Engineering Ltd.</title>
-    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="<?= $appRoot ?>assets/img/favicon.png" type="image/png">
     
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="/assets/css/app.css?v=<?= $assetVersion ?>">
-    <script src="/assets/js/common.js?v=<?= $commonVersion ?>" defer></script>
+    <link rel="stylesheet" href="<?= $appRoot ?>assets/css/app.css?v=<?= $assetVersion ?>">
+    <script src="<?= $appRoot ?>assets/js/common.js?v=<?= $commonVersion ?>" defer></script>
 </head>
 <body>
 <header class="site-header">
     <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Arman Engineering Ltd. façade tools home">
-            <img class="brand-logo brand-logo-light" src="/assets/img/logo.png" alt="Arman Engineering Ltd." width="2021" height="820">
-            <img class="brand-logo brand-logo-dark" src="/assets/img/logo-dark.png" alt="" aria-hidden="true" width="2021" height="820">
+        <a class="brand" href="<?= $appRoot ?>" aria-label="Arman Engineering Ltd. façade tools home">
+            <img class="brand-logo brand-logo-light" src="<?= $appRoot ?>assets/img/logo.png" alt="Arman Engineering Ltd." width="2021" height="820">
+            <img class="brand-logo brand-logo-dark" src="<?= $appRoot ?>assets/img/logo-dark.png" alt="" aria-hidden="true" width="2021" height="820">
             <span class="brand-divider" aria-hidden="true"></span>
             <span class="brand-tag">Façade Engineering Tools</span>
         </a>
         <div class="header-actions">
             <?php if ($activeTool): ?>
-                <a class="back-link" href="/">
+                <a class="back-link" href="<?= $appRoot ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
                     All tools
                 </a>

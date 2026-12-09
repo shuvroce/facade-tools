@@ -76,9 +76,9 @@ html[data-theme="dark"] {
 
 @font-face {
     font-family: 'Arman';
-    src: url('/assets/font/arman.ttf') format('ttf');
-    font-weight: 100 900;
-    font-style: normal italic;
+    src: url('../font/arman.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
     font-display: swap;
 }
 
@@ -181,11 +181,12 @@ html[data-theme="dark"] .brand-logo-dark {
 }
 
 .brand-tag {
-    font-family: Arman;
+    /* font-family: Arman, Inter, sans-serif; */
+    font-family: sans-serif;
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
+    font-size: 16px;
+    font-weight: 600;
+    /* letter-spacing: 0.09em; */
     /* text-transform: uppercase; */
     white-space: nowrap;
 }
@@ -643,7 +644,7 @@ select {
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    padding: 9px 0;
+    padding: 3px 0;
     border-bottom: 1px dashed var(--border);
     font-size: 13px;
 }
@@ -726,7 +727,7 @@ select {
 
 .mini-table th,
 .mini-table td {
-    padding: 7px 0;
+    padding: 3px 0;
     border-bottom: 1px solid var(--border);
     text-align: right;
 }
@@ -998,6 +999,11 @@ select {
 
 .auth-link:hover {
     color: var(--text);
+}
+
+.auth-link svg {
+    width: 12px;
+    height: 12px;
 }
 
 @media (max-width: 980px) {

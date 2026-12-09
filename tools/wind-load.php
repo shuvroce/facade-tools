@@ -105,17 +105,29 @@ $fields = [
             </form>
         </div>
     </section>
-    <aside class="card">
-        <div class="card-head"><h2>Wall suction</h2><div id="wind-result"></div></div>
-        <div class="card-body">
-            <p id="wind-status" role="status">Enter building and wind inputs.</p>
+    <aside class="card result-card">
+        <div class="result-main">
+            <h2 class="result-label" style="margin:0 0 12px">Wall pressure</h2>
+            <div class="form-grid">
+                <div>
+                    <div class="result-label">Zone 4</div>
+                    <div class="result-value"><span id="wind-zone-4">—</span><small>kPa</small></div>
+                </div>
+                <div>
+                    <div class="result-label">Zone 5</div>
+                    <div class="result-value"><span id="wind-zone-5">—</span><small>kPa</small></div>
+                </div>
+            </div>
+            <p class="result-sub" id="wind-status" role="status" style="margin-bottom:0">Enter building and wind inputs.</p>
+        </div>
+        <div class="result-body">
             <div id="wind-comparison" hidden>
                 <section>
-                    <h3>General</h3>
+                    <!-- <h3>General</h3> -->
                     <div class="kv" id="wind-factors"></div>
                 </section>
                 <section style="margin-top:16px">
-                    <h3>Components &amp; Cladding (C&amp;C)</h3>
+                    <!-- <h3>Components &amp; Cladding (C&amp;C)</h3> -->
                     <div id="wind-comparison-table"></div>
                 </section>
             </div>
@@ -123,5 +135,5 @@ $fields = [
         </div>
     </aside>
 </div>
-<script src="/assets/js/wind-load.js" defer></script>
+<script src="<?= $appRoot ?>assets/js/wind-load.js?v=<?= filemtime(__DIR__ . '/../assets/js/wind-load.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
