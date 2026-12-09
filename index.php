@@ -3,10 +3,10 @@ $pageTitle = 'Façade Tools';
 require __DIR__ . '/includes/tools.php';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="hero">
+<!-- <section class="hero">
     <h1>Façade Engineering Tools,<br>All in one place.</h1>
     <p>Internal calculation utilities for the Arman Engineering Ltd. team.</p>
-</section>
+</section> -->
 
 <section class="tool-grid" aria-label="Tools">
     <?php foreach ($tools as $tool): ?>

@@ -38,8 +38,8 @@ $commonVersion = @filemtime(__DIR__ . '/../assets/js/common.js') ?: 1;
         <a class="brand" href="/" aria-label="Arman Engineering Ltd. façade tools home">
             <img class="brand-logo brand-logo-light" src="/assets/img/logo.png" alt="Arman Engineering Ltd." width="2021" height="820">
             <img class="brand-logo brand-logo-dark" src="/assets/img/logo-dark.png" alt="" aria-hidden="true" width="2021" height="820">
-            <!-- <span class="brand-divider" aria-hidden="true"></span> -->
-            <!-- <span class="brand-tag">Façade Tools</span> -->
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-tag">Façade Engineering Tools</span>
         </a>
         <div class="header-actions">
             <?php if ($activeTool): ?>
