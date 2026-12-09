@@ -1,6 +1,12 @@
 <?php
 $tools = [
     [
+        'slug' => 'wind-load',
+        'title' => 'Wind Load',
+        'short' => 'BNBC 2020 components and cladding pressures for walls and flat roofs.',
+        'icon' => 'building',
+    ],
+    [
         'slug' => 'weight',
         'title' => 'Section Weight',
         'short' => 'Mass and area for steel and aluminium sections.',
