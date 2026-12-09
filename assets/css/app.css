@@ -121,6 +121,11 @@ select {
     font: inherit;
 }
 
+h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
 .wrap {
     width: min(1120px, calc(100% - 40px));
     margin-inline: auto;
@@ -682,7 +687,7 @@ select {
 }
 
 .note {
-    margin: 0;
+    margin-top: 6px;
     color: var(--muted);
     font-size: 12px;
     line-height: 1.5;

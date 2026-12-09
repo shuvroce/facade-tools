@@ -20,8 +20,8 @@ $tools = [
     ],
     [
         'slug' => 'glass-strength',
-        'title' => 'Glass Strength',
-        'short' => 'Preliminary stress and deflection check.',
+        'title' => 'Glass Check',
+        'short' => 'Four-edge wind check for single, laminated and double glazing.',
         'icon' => 'glass',
     ],
     [
@@ -50,7 +50,7 @@ $tools = [
     ],
     [
         'slug' => 'rajuk-far',
-        'title' => 'RAJUK FAR',
+        'title' => 'Floor Area Ratio (FAR)',
         'short' => 'Estimate residential floor area under RAJUK rules.',
         'icon' => 'building',
     ]
