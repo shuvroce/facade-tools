@@ -4,7 +4,7 @@ $activeTool = 'glass-stc';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Glass STC</h1>
     <p>Indicative Sound Transmission Class for common glass and glazing build-ups.</p>
 </section>

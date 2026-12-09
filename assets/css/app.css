@@ -187,7 +187,7 @@ html[data-theme="dark"] .brand-logo-dark {
     font-size: 16px;
     font-weight: 600;
     /* letter-spacing: 0.09em; */
-    /* text-transform: uppercase; */
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -644,7 +644,7 @@ select {
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    padding: 3px 0;
+    padding: 6px 0;
     border-bottom: 1px dashed var(--border);
     font-size: 13px;
 }
@@ -727,7 +727,7 @@ select {
 
 .mini-table th,
 .mini-table td {
-    padding: 3px 0;
+    padding: 5px 0;
     border-bottom: 1px solid var(--border);
     text-align: right;
 }
@@ -992,7 +992,7 @@ select {
 .auth-link {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 3px;
     color: var(--muted);
     transition: 160ms ease;
 }

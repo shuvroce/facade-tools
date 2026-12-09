@@ -4,7 +4,7 @@ $activeTool = 'shgc-vlt';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>SHGC / Visible Light</h1>
     <p>Compare published glazing performance or enter values from a project datasheet.</p>
 </section>

@@ -4,7 +4,7 @@ $activeTool = 'glass-u-value';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Glass U-Value</h1>
     <p>Centre-of-glass thermal transmittance estimate for vertical double and triple glazing.</p>
 </section>
@@ -79,6 +79,8 @@ require __DIR__ . '/../includes/header.php';
                             <span>Low-E coating on inner cavity face</span>
                         </label>
                     </div>
+                </div>
+                <div class="form-grid" style="margin-top:14px">
                     <div class="field">
                         <label for="u-emissivity">Corrected emissivity</label>
                         <input id="u-emissivity" type="number" min="0.01" max="0.95" step="0.01" value="0.05">

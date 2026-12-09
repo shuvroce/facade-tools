@@ -4,7 +4,7 @@ $activeTool = 'thermal-movement';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Thermal Movement</h1>
     <p>Calculate expansion or contraction for aluminium, glass and steel components.</p>
 </section>

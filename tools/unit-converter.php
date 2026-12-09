@@ -4,7 +4,7 @@ $activeTool = 'unit-converter';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Unit Converter</h1>
     <p>Convert common engineering units used in facade design and fabrication.</p>
 </section>

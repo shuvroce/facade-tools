@@ -27,8 +27,8 @@ require __DIR__ . '/../includes/header.php';
                     <div class="field">
                         <label for="far-use">Residential occupancy</label>
                         <select id="far-use">
-                            <option value="houses">A1 / A2 · One- or two-family house</option>
-                            <option value="flats" selected>A3 · Flats and apartments</option>
+                            <option value="houses">A1 / A2 - One or two-family house</option>
+                            <option value="flats" selected>A3 - Flats and apartments</option>
                         </select>
                     </div>
                     <div class="field">

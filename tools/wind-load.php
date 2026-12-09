@@ -66,9 +66,9 @@ $fields = [
                     <div class="field">
                         <label for="wind-exposure">Exposure</label>
                         <select id="wind-exposure" name="exposure">
-                            <option value="A" selected>A · Urban, suburban or wooded terrain</option>
-                            <option value="B">B · Open terrain</option>
-                            <option value="C">C · Flat, unobstructed terrain or water</option>
+                            <option value="A" selected>A - Urban, suburban or wooded terrain</option>
+                            <option value="B">B - Open terrain</option>
+                            <option value="C">C - Flat, unobstructed terrain or water</option>
                         </select>
                     </div>
                     <div class="field">
@@ -87,8 +87,8 @@ $fields = [
                     <div class="field">
                         <label for="wind-enclosure">Internal pressure preset</label>
                         <select id="wind-enclosure" name="enclosure">
-                            <option value="0.18">Enclosed · ±0.18</option>
-                            <option value="0.55">Partially enclosed · ±0.55</option>
+                            <option value="0.18">Enclosed ±0.18</option>
+                            <option value="0.55">Partially enclosed ±0.55</option>
                             <option value="custom">Custom magnitude</option>
                         </select>
                     </div>

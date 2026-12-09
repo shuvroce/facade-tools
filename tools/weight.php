@@ -4,7 +4,7 @@ $activeTool = 'weight';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Section Weight</h1>
     <p>Calculate cross-section area, mass per metre and total mass for common steel and aluminium sections.</p>
 </section>

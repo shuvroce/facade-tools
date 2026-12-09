@@ -4,7 +4,7 @@ $activeTool = 'merge-pdf';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
-    <span class="eyebrow">Tool</span>
+    <!-- <span class="eyebrow">Tool</span> -->
     <h1>Merge PDF</h1>
     <p>Combine PDF files in the browser. Files are not uploaded to the server.</p>
 </section>
