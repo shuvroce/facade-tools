@@ -217,14 +217,76 @@
             return;
         }
 
-        const scale = Math.min((canvas.width - 24) / width, (canvas.height - 24) / height);
+        const scale = Math.min((canvas.width - 180) / width, (canvas.height - 80) / height);
+        const left = (canvas.width - width * scale) / 2;
+        const top = (canvas.height - height * scale) / 2 + 12;
+        const right = left + width * scale;
+        const bottom = top + height * scale;
         context.save();
-        context.translate((canvas.width - width * scale) / 2, (canvas.height - height * scale) / 2);
+        context.translate(left, top);
         context.scale(scale, scale);
         context.fillStyle = getComputedStyle(sectionEl).color;
         context.fill(path, "evenodd");
         context.restore();
-        sectionLabel.textContent = shapeEl.selectedOptions[0].textContent + " cross-section";
+
+        context.strokeStyle = context.fillStyle = getComputedStyle(sectionEl).color;
+        context.lineWidth = 1.5;
+        context.font = "600 19px Inter, sans-serif";
+        context.textBaseline = "middle";
+        function line(x1, y1, x2, y2) {
+            context.beginPath();
+            context.moveTo(x1, y1);
+            context.lineTo(x2, y2);
+            context.stroke();
+        }
+
+        const round = shape === "chs" || shape === "round-bar";
+        const widthSymbol = round ? (shape === "chs" ? "D" : "d") : shape === "rect-bar" ? "a" : "b";
+        const widthReference = round ? (top + bottom) / 2 : top;
+        const widthLine = top - 23;
+        line(left, widthReference, left, widthLine - 5);
+        line(right, shape === "angle" ? bottom : widthReference, right, widthLine - 5);
+        line(left, widthLine, right, widthLine);
+        [left, right].forEach(x => line(x - 4, widthLine + 4, x + 4, widthLine - 4));
+        context.textAlign = "center";
+        context.fillText(widthSymbol, (left + right) / 2, widthLine - 13);
+
+        const heightSymbol = { angle: "a", flat: "t", "rect-bar": "b" }[shape] || "h";
+        if (!round) {
+            const heightLine = left - 23;
+            line(heightLine - 5, top, left, top);
+            line(heightLine - 5, bottom, left, bottom);
+            line(heightLine, top, heightLine, bottom);
+            [top, bottom].forEach(y => line(heightLine - 4, y + 4, heightLine + 4, y - 4));
+            context.textAlign = "right";
+            context.fillText(heightSymbol, heightLine - 9, (top + bottom) / 2);
+        }
+
+        function thickness(symbol, x, y, labelY) {
+            line(x, y, right + 20, labelY);
+            line(right + 20, labelY, right + 31, labelY);
+            context.beginPath();
+            context.arc(x, y, 2.5, 0, Math.PI * 2);
+            context.fill();
+            context.textAlign = "left";
+            context.fillText(symbol, right + 36, labelY);
+        }
+
+        if (shape === "iw" || shape === "channel" || shape === "tee") {
+            thickness("tf", right - 0.12 * width * scale, top + tf * scale / 2, top + 10);
+            const webCenter = shape === "channel" ? left + tw * scale / 2 : (left + right) / 2;
+            thickness("tw", webCenter, top + (h + tf) * scale / 2, Math.max(top + 36, (top + bottom) / 2));
+        } else if (shape === "rhs" || shape === "chs" || shape === "angle") {
+            const wallY = shape === "angle" ? bottom - t * scale / 2 : (top + bottom) / 2;
+            thickness("t", right - t * scale / 2, wallY, wallY);
+        }
+
+        const dimensions = SHAPES[shape].fields.map(([id, , unit]) => {
+            const symbol = shape === "chs" && id === "d" ? "D" : id;
+            return symbol + " = " + T.fmt(value(id), 3) + " " + unit;
+        });
+        // sectionLabel.textContent = shapeEl.selectedOptions[0].textContent + " | " + dimensions.join(" | ");
+        sectionLabel.textContent = dimensions.join(" | ");
     }
 
     function calculate() {
@@ -275,6 +337,9 @@
     densityEl.addEventListener("input", calculate);
     lengthEl.addEventListener("input", calculate);
     qtyEl.addEventListener("input", calculate);
+    new MutationObserver(() => {
+        if (!sectionEl.hidden) drawSection(shapeEl.value);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     formEl.addEventListener("submit", function (event) {
         event.preventDefault();
