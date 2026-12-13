@@ -10,7 +10,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="tool-grid" aria-label="Tools">
     <?php foreach ($tools as $tool): ?>
-        <a class="tool-card" href="./tools/<?= htmlspecialchars($tool['slug']) ?>.php">
+        <a class="tool-card" href="<?= $appRoot . htmlspecialchars($tool['slug']) ?>">
             <span class="tool-icon"><?= tool_icon($tool['icon']) ?></span>
             <h2><?= htmlspecialchars($tool['title']) ?></h2>
             <p><?= htmlspecialchars($tool['short']) ?></p>

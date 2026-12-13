@@ -126,6 +126,7 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <script src="<?= $appRoot ?>assets/js/lib/pdf-lib.min.js" defer></script>
-<script src="<?= $appRoot ?>assets/js/glass-report.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-report.js') ?>" defer></script>
+<script src="<?= $appRoot ?>assets/js/glass-report.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-report.js') ?>"
+    data-logo="<?= base64_encode(file_get_contents(__DIR__ . '/../assets/img/logo.png') ?: '') ?>" defer></script>
 <script src="<?= $appRoot ?>assets/js/glass-strength.js?v=<?= filemtime(__DIR__ . '/../assets/js/glass-strength.js') ?>" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

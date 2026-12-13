@@ -1,7 +1,9 @@
 <?php
 $pageTitle = $pageTitle ?? 'Façade Tools';
 $activeTool = $activeTool ?? null;
-$appRoot = $activeTool ? '../' : './';
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
+$legacyToolPath = $activeTool && basename($requestPath) === $activeTool . '.php';
+$appRoot = $legacyToolPath ? '../' : './';
 $assetVersion = @filemtime(__DIR__ . '/../assets/css/app.css') ?: 1;
 $commonVersion = @filemtime(__DIR__ . '/../assets/js/common.js') ?: 1;
 ?>

@@ -1,0 +1,32 @@
+RewriteEngine On
+
+# Redirect direct requests for old tool URLs, but leave internal rewrites alone.
+RewriteCond %{THE_REQUEST} \s(/(?:[^?\s]+/)?)(?:tools/)([a-z0-9-]+)\.php[\s?]
+RewriteRule ^tools/[a-z0-9-]+\.php$ %1%2 [R=301,L]
+
+# Use the slashless URL for existing tools.
+RewriteCond %{REQUEST_FILENAME} ^(.+)/[^/]+/?$
+RewriteCond %1/tools/$1.php -f
+RewriteCond %{REQUEST_URI} ^(/[^/].*)/$
+RewriteRule ^([a-z0-9-]+)/$ %1 [R=301,L]
+
+# Serve clean URLs from the tools directory.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} ^(.+)/[^/]+$
+RewriteCond %1/tools/$1.php -f
+RewriteRule ^([a-z0-9-]+)$ tools/$1.php [L]
+
+# Redirect other .php requests to clean URLs
+RewriteCond %{THE_REQUEST} \s/([^.]+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Generic frontend PHP rewrite
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L]
+
+# Custom 404 Error Page
+ErrorDocument 404 /404.php
+
+# Block directory listing
+Options -Indexes

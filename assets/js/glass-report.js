@@ -1,6 +1,7 @@
 (function () {
     "use strict";
 
+    const logoPng = document.currentScript.dataset.logo;
     const paneTypes = { an: "Annealed (AN)", hs: "Heat-strengthened (HS)", ft: "Fully tempered (FT)" };
     const limits = { b60: "b/60", b90: "b/90", l175: "l/175" };
 
@@ -23,8 +24,7 @@
         const right = width - left;
         let logo;
         try {
-            const response = await fetch("../assets/img/logo.png");
-            if (response.ok) logo = await pdf.embedPng(await response.arrayBuffer());
+            if (logoPng) logo = await pdf.embedPng(logoPng);
         } catch {
             // The text brand also works if the image is unavailable.
         }
