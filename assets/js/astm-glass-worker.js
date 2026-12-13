@@ -101,13 +101,37 @@ function plateModel(width, length, order) {
             membrane.push([2 * i + 1, 2 * j, true], [2 * j, 2 * i + 1, false]);
         }
     }
-    const gauss = quadrature(6 * order + 4);
+    const degree = 2 * polynomialOrder;
+    const gauss = quadrature(6 * order + 4).map(point => ({
+        ...point, ...legendre(point.x, degree)
+    }));
     const halfShear = (1 - poissonRatio) / 2;
-    const matrix = membrane.map(() => new Float64Array(membrane.length));
+    // Integrate the separable products in one dimension before assembling the stiffness.
+    const overlap = Array.from({ length: 2 * degree }, (_, i) =>
+        Float64Array.from({ length: 2 * degree }, (_, j) => dotAtGauss(i, j)));
+    function dotAtGauss(i, j) {
+        return gauss.reduce((sum, point) => {
+            const first = i < degree ? point.values[i] : point.derivatives[i - degree];
+            const second = j < degree ? point.values[j] : point.derivatives[j - degree];
+            return sum + point.weight * first * second;
+        }, 0);
+    }
+    function product(first, second, firstX, secondX) {
+        const [i, j] = first;
+        const [k, l] = second;
+        return 4 * overlap[i + (firstX ? degree : 0)][k + (secondX ? degree : 0)] *
+            overlap[j + (firstX ? 0 : degree)][l + (secondX ? 0 : degree)] /
+            ((firstX ? width : length) * (secondX ? width : length));
+    }
+    const matrix = membrane.map((first, i) => Float64Array.from({ length: i + 1 }, (_, j) => {
+        const second = membrane[j];
+        const horizontal = first[2], otherHorizontal = second[2];
+        return (horizontal === otherHorizontal ? 1 : poissonRatio) *
+            product(first, second, horizontal, otherHorizontal) +
+            halfShear * product(first, second, !horizontal, !otherHorizontal);
+    }));
     for (const x of gauss) {
-        const px = legendre(x.x, 2 * polynomialOrder);
         for (const y of gauss) {
-            const py = legendre(y.x, 2 * polynomialOrder);
             const weight = x.weight * y.weight;
             const dx = new Float64Array(modes.length);
             const dy = new Float64Array(modes.length);
@@ -124,17 +148,11 @@ function plateModel(width, length, order) {
             const normal = new Float64Array(membrane.length);
             const shear = new Float64Array(membrane.length);
             membrane.forEach(([i, j, horizontal], index) => {
-                const ux = 2 * px.derivatives[i] * py.values[j] / width;
-                const uy = 2 * px.values[i] * py.derivatives[j] / length;
+                const ux = 2 * x.derivatives[i] * y.values[j] / width;
+                const uy = 2 * x.values[i] * y.derivatives[j] / length;
                 normal[index] = horizontal ? ux : uy;
                 shear[index] = horizontal ? uy : ux;
             });
-            for (let i = 0; i < membrane.length; i++) {
-                for (let j = 0; j <= i; j++) {
-                    const coupling = (i % 2 === j % 2) ? 1 : poissonRatio;
-                    matrix[i][j] += weight * (coupling * normal[i] * normal[j] + halfShear * shear[i] * shear[j]);
-                }
-            }
             points.push({ weight, dx, dy, w, dxy, normal, shear });
         }
     }
@@ -201,7 +219,9 @@ function plateModel(width, length, order) {
         return { energy, gradient, stresses };
     }
 
-    function response(thickness, pressure, collect = false) {
+    const recentSolutions = new Map();
+    function response(thickness, pressure, collect = false, allowWarmStart = true) {
+        if (pressure === 0 && !collect) return { centre: 0, mean: 0, stresses: [] };
         const scales = bending.map((entry) => 1 / (thickness * Math.sqrt(entry)));
         const rhsNorm = Math.hypot(...modes.map(({ mean }, i) =>
             mean * scales[i] * pressure * (1 - poissonRatio ** 2) / (1000 * glassModulus * thickness)));
@@ -210,11 +230,17 @@ function plateModel(width, length, order) {
             state.gradient = state.gradient.map((value, i) => value * scales[i]);
             return state;
         };
-        let position = new Float64Array(modes.length);
+        const seed = allowWarmStart ? recentSolutions.get(thickness) : undefined;
+        const ratio = seed ? pressure / seed.pressure : 0;
+        const warmStart = Math.abs(ratio) >= 0.8 && Math.abs(ratio) <= 1.25;
+        let position = warmStart ? seed.position.map(value => value * ratio) : new Float64Array(modes.length);
         let current = evaluateScaled(position);
         const inverse = modes.map((_, i) => Float64Array.from(modes, (_, j) => Number(i === j)));
         for (let step = 0; Math.hypot(...current.gradient) > rhsNorm * 1e-6; step++) {
-            if (step === 100) throw new Error("Plate equilibrium did not converge.");
+            if (step === 100) {
+                if (warmStart) return response(thickness, pressure, collect, false);
+                throw new Error("Plate equilibrium did not converge.");
+            }
             const direction = Float64Array.from(inverse, (row) => -dot(row, current.gradient));
             const descent = dot(direction, current.gradient);
             let fraction = 1;
@@ -225,7 +251,10 @@ function plateModel(width, length, order) {
                 next = evaluateScaled(nextPosition);
                 if (next.energy <= current.energy + 1e-4 * fraction * descent) break;
                 fraction /= 2;
-                if (fraction < 1e-9) throw new Error("Plate equilibrium did not converge.");
+                if (fraction < 1e-9) {
+                    if (warmStart) return response(thickness, pressure, collect, false);
+                    throw new Error("Plate equilibrium did not converge.");
+                }
             } while (true);
             const change = direction.map((value) => value * fraction);
             const gradientChange = next.gradient.map((value, i) => value - current.gradient[i]);
@@ -241,6 +270,7 @@ function plateModel(width, length, order) {
             current = next;
             position = nextPosition;
         }
+        if (pressure !== 0) recentSolutions.set(thickness, { pressure, position });
         const coefficients = position.map((value, i) => value * scales[i]);
         return {
             centre: modes.reduce((sum, mode, i) => sum + mode.centre * coefficients[i], 0),
@@ -273,7 +303,7 @@ const breakageLimit = 0.008;
 const pressureLimit = 15;
 const atmosphericPressure = 101.325;
 
-function runAssessment(input, order) {
+function prepareAssessment(input, order) {
     const { width, length, gap, wind, panes } = input;
     const area = width * length;
     const response = plateModel(width, length, order);
@@ -291,24 +321,38 @@ function runAssessment(input, order) {
         const inner = (pressure) => response(sections[1].deflection, pressure);
         let low = Math.min(0, load);
         let high = Math.max(0, load);
-        let pressures;
-        let deformations;
-        for (let step = 0; step < 26; step++) {
-            const cavity = (low + high) / 2;
-            pressures = [load - cavity, cavity];
-            deformations = [outer(pressures[0]), inner(pressures[1])];
+        function cavityState(cavity) {
+            const pressures = [load - cavity, cavity];
+            const deformations = [outer(pressures[0]), inner(pressures[1])];
             const relativeVolume = 1 + (deformations[1].mean - deformations[0].mean) / gap;
             // Cross-multiply Boyle's law so trial volumes can pass through zero.
             const residual = (atmosphericPressure + cavity) * relativeVolume - atmosphericPressure;
-            if (Math.abs(residual) < 1e-4) break;
-            if (residual > 0) high = cavity;
-            else low = cavity;
-            if (step === 25) throw new Error("Cavity equilibrium did not converge.");
+            return { pressures, deformations, residual,
+                contact: deformations[0].centre - deformations[1].centre >= gap };
         }
-        return {
-            pressures, deformations,
-            contact: deformations[0].centre - deformations[1].centre >= gap
-        };
+        if (load === 0) return cavityState(0);
+        let lower = cavityState(low).residual;
+        let upper = cavityState(high).residual;
+        // Illinois false position keeps a bracket while reducing expensive plate solves.
+        let previousSide = 0;
+        for (let step = 0; step < 45; step++) {
+            const cavity = (low * upper - high * lower) / (upper - lower);
+            const trial = cavityState(cavity > low && cavity < high ? cavity : (low + high) / 2);
+            if (Math.abs(trial.residual) < 1e-4) return trial;
+            const pressure = trial.pressures[1];
+            if (trial.residual > 0) {
+                high = pressure;
+                upper = trial.residual;
+                if (previousSide === 1) lower /= 2;
+                previousSide = 1;
+            } else {
+                low = pressure;
+                lower = trial.residual;
+                if (previousSide === -1) upper /= 2;
+                previousSide = -1;
+            }
+        }
+        throw new Error("Cavity equilibrium did not converge.");
     }
 
     const directions = panes.length === 2 ? [1, -1] : [1];
@@ -329,16 +373,23 @@ function runAssessment(input, order) {
         return governing;
     }
 
-    const specified = strength(1.6 * wind);
+    const designPressure = 1.6 * wind;
+    const specified = strength(designPressure);
     const serviceCases = directions.map((direction) => loadPanes(0.7 * wind * direction));
     if (specified.contact || serviceCases.some((load) => load.contact)) {
         throw new Error("Estimated centre closure reaches the nominal cavity width.");
     }
     const deflections = panes.map((_, index) => Math.max(...serviceCases.map(({ deformations }) =>
         Math.abs(deformations[index].centre))));
-    let low = 0;
-    let high = pressureLimit;
-    const upper = strength(high);
+    const checks = { specified, deflections, sections };
+    return { checks, capacity: () => findCapacity(designPressure, specified, strength) };
+}
+
+function findCapacity(designPressure, specified, strength) {
+    const designPasses = specified.probability <= breakageLimit;
+    let low = designPasses ? designPressure : 0;
+    let high = designPasses ? pressureLimit : designPressure;
+    const upper = designPasses && high !== designPressure ? strength(high) : specified;
     let boundedByContact = Boolean(upper.contact);
     const capped = !upper.contact && upper.probability <= breakageLimit;
     if (capped) low = high;
@@ -353,34 +404,54 @@ function runAssessment(input, order) {
         }
     }
     if (boundedByContact) throw new Error("Estimated cavity closure occurs before the breakage limit.");
-    return { specified, deflections, resistance: low, capped, sections };
+    return { resistance: low, capped };
 }
 
-function assess(input) {
-    const coarse = runAssessment(input, 3);
-    const fine = runAssessment(input, 4);
+function runAssessment(input, order) {
+    const model = prepareAssessment(input, order);
+    return { ...model.checks, ...model.capacity() };
+}
+
+function assess(input, onChecks = () => {}) {
     const differs = (a, b, absolute) => Math.abs(a - b) > Math.max(absolute, 0.025 * Math.abs(b));
-    if (differs(coarse.resistance, fine.resistance, 0.06) ||
-        differs(coarse.specified.probability, fine.specified.probability, 0.0001) ||
-        coarse.deflections.some((value, index) => differs(value, fine.deflections[index], 0.08))) {
-        const refined = runAssessment(input, 5);
-        if (differs(fine.resistance, refined.resistance, 0.06) ||
-            differs(fine.specified.probability, refined.specified.probability, 0.0001) ||
-            fine.deflections.some((value, index) => differs(value, refined.deflections[index], 0.08))) {
-            throw new Error("The plate solution did not converge under refinement.");
-        }
-        return refined;
+    const checksAgree = (a, b) => !differs(a.specified.probability, b.specified.probability, 0.0001) &&
+        (a.specified.probability <= breakageLimit) === (b.specified.probability <= breakageLimit) &&
+        !a.deflections.some((value, index) => differs(value, b.deflections[index], 0.08));
+    let lower = prepareAssessment(input, 3);
+    let order = 4;
+    let upper = prepareAssessment(input, order);
+    while (!checksAgree(lower.checks, upper.checks) && order < 7) {
+        lower = upper;
+        upper = prepareAssessment(input, ++order);
     }
-    return fine;
+    if (!checksAgree(lower.checks, upper.checks)) {
+        throw new Error("The design-wind checks remained sensitive to plate refinement.");
+    }
+    onChecks(upper.checks);
+
+    let previous = lower.capacity();
+    for (; order <= 7; order++) {
+        const result = upper.capacity();
+        if (!differs(previous.resistance, result.resistance, 0.06) &&
+            checksAgree(lower.checks, upper.checks)) {
+            return { ...upper.checks, ...result };
+        }
+        previous = result;
+        if (order < 7) {
+            lower = upper;
+            upper = prepareAssessment(input, order + 1);
+        }
+    }
+    throw new Error("The maximum resistance remained sensitive to plate refinement.");
 }
 
 if (typeof self !== "undefined") {
     self.onmessage = ({ data }) => {
         try {
-            self.postMessage({ result: assess(data) });
+            self.postMessage({ result: assess(data, checks => self.postMessage({ checks })) });
         } catch (error) {
             self.postMessage({ error: error.message });
         }
     };
 }
-if (typeof module !== "undefined") module.exports.runAssessment = runAssessment;
+if (typeof module !== "undefined") Object.assign(module.exports, { assess, runAssessment });

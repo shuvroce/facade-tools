@@ -60,7 +60,7 @@
         worker = null;
     }
 
-    function render(result, input, limit) {
+    function render(result, input, limit, capacityError = "") {
         const { specified, resistance, capped, deflections, sections } = result;
         const available = (limit === "l175" ? input.length : input.width) / limits[limit];
         const strengthPass = specified.probability <= 0.008;
@@ -85,10 +85,13 @@
             })
         ];
         const outcome = ok ? "Preliminary check - passed" : "Preliminary check - failed";
-        const resistanceText = T.fmt(resistance, 2);
-        show(outcome, ok ? "good" : "bad", (capped ? "≥ " : "") + resistanceText,
-            "ASTM E1300-24 §7.3 | 3 s wind | Four-edge support",
+        const hasResistance = Number.isFinite(resistance);
+        const resistanceText = hasResistance ? T.fmt(resistance, 2) : "—";
+        const detail = hasResistance ? "ASTM E1300-24 §7.3 | 3 s wind | Four-edge support"
+            : capacityError || "Refining maximum resistance. The checks below are for the entered wind pressure.";
+        show(outcome, ok ? "good" : "bad", (capped ? "≥ " : "") + resistanceText, detail,
             rows.map(([label, value]) => row(label, value)).join(""));
+        if (!hasResistance) return;
         report = { input, limit, outcome, ok, rows, resistanceText, capped, date: new Date() };
         download.disabled = exporting;
     }
@@ -119,16 +122,24 @@
         try {
             const activeWorker = new Worker(form.dataset.worker);
             worker = activeWorker;
+            let checks;
             activeWorker.onmessage = ({ data }) => {
                 if (worker !== activeWorker) return;
+                if (data.checks) {
+                    checks = data.checks;
+                    render(checks, input, limit);
+                    return;
+                }
                 stop();
-                if (data.error) show("Result unavailable", "neutral", "—", data.error);
+                if (data.error && checks) render(checks, input, limit, data.error);
+                else if (data.error) show("Result unavailable", "neutral", "—", data.error);
                 else render(data.result, input, limit);
             };
             activeWorker.onerror = () => {
                 if (worker !== activeWorker) return;
                 stop();
-                show("Result unavailable", "neutral", "—", "The calculation worker could not run.");
+                if (checks) render(checks, input, limit, "Maximum resistance calculation could not finish.");
+                else show("Result unavailable", "neutral", "—", "The calculation worker could not run.");
             };
             worker.postMessage(input);
         } catch {
@@ -142,7 +153,7 @@
         stop();
         syncFields();
         show("Updating…");
-        calculationTimer = setTimeout(calculate, 250);
+        calculationTimer = setTimeout(calculate, 75);
     });
     form.addEventListener("submit", (event) => {
         event.preventDefault();
