@@ -40,7 +40,10 @@ $commonVersion = @filemtime(__DIR__ . '/../assets/js/common.js') ?: 1;
             <img class="brand-logo brand-logo-light" src="<?= $appRoot ?>assets/img/logo.png" alt="Arman Engineering Ltd." width="2021" height="820">
             <img class="brand-logo brand-logo-dark" src="<?= $appRoot ?>assets/img/logo-dark.png" alt="" aria-hidden="true" width="2021" height="820">
             <span class="brand-divider" aria-hidden="true"></span>
-            <span class="brand-tag">Façade Engineering Tools</span>
+            <div class="brand-tag">
+                <span class="brand-name">Façade Engineering Tools</span>
+                <span class="brand-dept">Design Department</span>
+            </div>
         </a>
         <div class="header-actions">
             <?php if ($activeTool): ?>

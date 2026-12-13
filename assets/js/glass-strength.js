@@ -77,17 +77,17 @@
             ["Governing at design wind", governing],
             ["Resistance check", strengthPass ? "Within 0.008 breakage criterion" : "Exceeds 0.008 breakage criterion"],
             ["Centre deflection limit", format(available, "mm")],
-            ["Deflection check", deflectionPass ? "Within limit" : "Exceeds limit"],
+            ["Deflection check", deflectionPass ? "Within limit (OK)" : "Exceeds limit (Revise)"],
             ...deflections.flatMap((deflection, i) => {
                 const lite = input.panes.length === 2 ? ["Outer lite", "Inner lite"][i] : "Glass lite";
                 return [[lite + " centre deflection", format(deflection, "mm")],
                     [lite + " thickness for deflection", format(sections[i].deflection, "mm")]];
             })
         ];
-        const outcome = ok ? "Within wind check limits" : "Exceeds wind check limits";
+        const outcome = ok ? "Preliminary check - passed" : "Preliminary check - failed";
         const resistanceText = T.fmt(resistance, 2);
         show(outcome, ok ? "good" : "bad", (capped ? "≥ " : "") + resistanceText,
-            "ASTM E1300-24 §7.3 · 3 s wind · Four-edge support",
+            "ASTM E1300-24 §7.3 | 3 s wind | Four-edge support",
             rows.map(([label, value]) => row(label, value)).join(""));
         report = { input, limit, outcome, ok, rows, resistanceText, capped, date: new Date() };
         download.disabled = exporting;

@@ -29,9 +29,9 @@ require __DIR__ . '/../includes/header.php';
                     <div class="field">
                         <label for="gs-limit">Deflection limit</label>
                         <select id="gs-limit">
-                            <option value="b60">B/60</option>
+                            <option value="b60" selected>B/60</option>
                             <option value="b90">B/90</option>
-                            <option value="l175" selected>L/175</option>
+                            <option value="l175">L/175</option>
                         </select>
                     </div>
                     <div class="field">
@@ -70,9 +70,9 @@ require __DIR__ . '/../includes/header.php';
                                 <div class="field<?= $ply === 2 ? ' hidden' : '' ?>" <?= $ply === 2 ? 'data-laminate' : '' ?>>
                                     <label for="<?= $prefix ?>-type">Ply <?= $ply ?> glass type</label>
                                     <select id="<?= $prefix ?>-type">
-                                        <option value="an">Annealed</option>
-                                        <option value="hs">Heat-strengthened</option>
                                         <option value="ft">Fully tempered</option>
+                                        <option value="hs">Heat-strengthened</option>
+                                        <option value="an">Annealed</option>
                                     </select>
                                 </div>
                             <?php endfor; ?>
