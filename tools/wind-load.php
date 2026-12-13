@@ -35,6 +35,12 @@ $fields = [
     'directionality' => ['Directionality factor, Kd', '0.85', 0],
     'topography' => ['Topographic factor, Kzt', '1.0', 1],
 ];
+$fieldNotes = [
+    'speed' => 'Location speeds are from BNBC 2020 Table 6.2.8. Use Custom wind speed for other sites.',
+    'area' => 'Effective wind area per BNBC 2020 §2.1.3 is the span length multiplied by effective width that not less than one-third the span length. i.e., A = max(hb , h²/3).',
+    'directionality' => 'Directionality factor from BNBC 2020 Table 6.2.12. Enter 1.0 when no directionality reduction applies.',
+    'topography' => 'Use 1.0 where topographic speed-up does not apply. For qualifying hills, ridges or escarpments, calculate Kzt per BNBC 2020 §2.4.7.',
+];
 ?>
 <section class="page-head">
     <h1>Wind Load</h1>
@@ -60,7 +66,10 @@ $fields = [
                         <?php endif; ?>
                         <div class="field">
                             <label for="wind-<?= $name ?>"><?= $label ?></label>
-                            <input id="wind-<?= $name ?>" name="<?= $name ?>" type="number" step="any" min="<?= $minimum ?>" value="<?= $value ?>" required<?= $name === 'speed' ? ' readonly' : '' ?>>
+                            <input id="wind-<?= $name ?>" name="<?= $name ?>" type="number" step="any" min="<?= $minimum ?>" value="<?= $value ?>" required<?= $name === 'speed' ? ' readonly' : '' ?><?php if (isset($fieldNotes[$name])): ?> aria-describedby="wind-<?= $name ?>-note"<?php endif; ?>>
+                            <?php if (isset($fieldNotes[$name])): ?>
+                                <small id="wind-<?= $name ?>-note"><?= $fieldNotes[$name] ?></small>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                     <div class="field">
@@ -73,9 +82,10 @@ $fields = [
                     </div>
                     <div class="field">
                         <label for="wind-occupancy">Occupancy category</label>
-                        <select id="wind-occupancy" name="occupancy">
+                        <select id="wind-occupancy" name="occupancy" aria-describedby="wind-occupancy-note">
                             <option>I</option><option selected>II</option><option>III</option><option>IV</option>
                         </select>
+                        <small id="wind-occupancy-note">Use BNBC 2020 Table 6.1.1 to classify the building. I is low hazard, II is typical, III is substantial hazard, and IV is essential facilities.</small>
                     </div>
                     <div id="wind-region-field" hidden><div class="field">
                         <label for="wind-region">Cyclone-prone region</label>
@@ -97,7 +107,6 @@ $fields = [
                         <input id="wind-internal" name="internal" type="number" step="any" min="0" value="0.18" required readonly>
                     </div>
                 </div>
-                <p class="note">Location speeds are from BNBC 2020 Table 6.2.8. Use Custom wind speed for other sites or a site-specific value. Use the tabulated Kd with the code load combinations and enter 1.0 when no directionality reduction applies.</p>
                 <div class="actions">
                     <button class="btn" type="submit">Calculate</button>
                     <button class="btn secondary" type="reset">Reset</button>
