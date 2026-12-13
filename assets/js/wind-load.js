@@ -97,7 +97,7 @@
         }
 
         const { qh, tall, kh, importance, edge } = factors;
-        byId("status").textContent = "Effective wind area: " + fmt(input.area, 3) + " m² · " +
+        byId("status").textContent = "Effective wind area: " + fmt(input.area, 3) + " m² | " +
             (tall ? "Roof-height envelope" : "BNBC Figures 6.2.11(a) and (b)");
         const selected = pressures(input.area, factors, input.internal);
         byId("zone-4").textContent = signed(selected[3][1]);

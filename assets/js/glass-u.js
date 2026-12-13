@@ -111,7 +111,7 @@
             spaces.reduce(function (a, b) { return a + b; }, 0);
 
         resultEl.textContent = uValue.toFixed(1);
-        subEl.textContent = thicknesses.join(" / ") + " mm glass · " + spaces.join(" / ") + " mm " + gas +
+        subEl.textContent = thicknesses.join(" / ") + " mm glass | " + spaces.join(" / ") + " mm " + gas +
             (lowe ? " · low-E" : "");
 
         kv.innerHTML = [
