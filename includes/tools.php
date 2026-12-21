@@ -13,16 +13,16 @@ $tools = [
         'icon' => 'weight',
     ],
     [
-        'slug' => 'rajuk-far',
-        'title' => 'Floor Area Ratio (FAR)',
-        'short' => 'Estimate residential floor area under RAJUK rules.',
-        'icon' => 'building',
-    ],
-    [
         'slug' => 'merge-pdf',
         'title' => 'Merge PDF',
         'short' => 'Combine PDF files in your browser.',
         'icon' => 'pdf',
+    ],
+    [
+        'slug' => 'unit-converter',
+        'title' => 'Unit Converter',
+        'short' => 'Convert engineering units quickly.',
+        'icon' => 'convert',
     ],
     [
         'slug' => 'glass-strength',
@@ -49,16 +49,16 @@ $tools = [
         'icon' => 'sun',
     ],
     [
-        'slug' => 'unit-converter',
-        'title' => 'Unit Converter',
-        'short' => 'Convert engineering units quickly.',
-        'icon' => 'convert',
-    ],
-    [
         'slug' => 'thermal-movement',
         'title' => 'Thermal Movement',
         'short' => 'Expansion and contraction of materials.',
         'icon' => 'expand',
+    ],
+    [
+        'slug' => 'rajuk-far',
+        'title' => 'Floor Area Ratio (FAR)',
+        'short' => 'Estimate residential floor area under RAJUK rules.',
+        'icon' => 'building',
     ]
 ];
 
