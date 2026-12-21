@@ -84,7 +84,7 @@
                     [lite + " thickness for deflection", format(sections[i].deflection, "mm")]];
             })
         ];
-        const outcome = ok ? "Preliminary check - passed" : "Preliminary check - failed";
+        const outcome = ok ? "OK" : "REVISE";
         const hasResistance = Number.isFinite(resistance);
         const resistanceText = hasResistance ? T.fmt(resistance, 2) : "—";
         const detail = hasResistance ? "ASTM E1300-24 §7.3 | 3 s wind | Four-edge support"

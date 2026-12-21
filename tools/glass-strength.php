@@ -105,7 +105,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="result-body">
             <div id="gs-status" class="status neutral">Awaiting input</div>
             <div id="gs-kv"></div>
-            <p class="note">Wind-only check for rectangular, four-edge-supported glazing. The resistance check uses the ASTM allowance for omitting cavity temperature and atmospheric pressure changes. Verify supported-edge stiffness and glass retention separately.</p>
+            <p class="note">This is a preliminary wind-only check for rectangular, four-edge-supported glazing. The resistance check uses the ASTM allowance for omitting cavity temperature and atmospheric pressure changes. Verify supported-edge stiffness and glass retention separately. The final design must be checked by a professional engineer.</p>
             <p class="note"><a href="https://store.astm.org/standards/e1300">ASTM E1300-24 §7.3, Annex A2 and Appendix X9</a></p>
             <details>
                 <summary class="report-details">Report details</summary>
