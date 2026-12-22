@@ -31,6 +31,12 @@ $tools = [
         'icon' => 'glass',
     ],
     [
+        'slug' => 'glass-fin',
+        'title' => 'Glass Fin',
+        'short' => 'Check fin thickness, depth, deflection and lateral-torsional buckling under wind.',
+        'icon' => 'glass',
+    ],
+    [
         'slug' => 'frame-check',
         'title' => 'Frame Check',
         'short' => 'Compare aluminium and reinforced mullions for bending strength and deflection.',

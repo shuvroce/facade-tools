@@ -747,6 +747,11 @@ select {
     text-align: center;
 }
 
+.mini-table th:first-child,
+.mini-table td:first-child {
+    text-align: left;
+}
+
 .mini-table th {
     color: var(--muted-2);
     font-size: 12px;
@@ -754,11 +759,6 @@ select {
     /* letter-spacing: 0.04em; */
     /* text-transform: uppercase; */
     text-align: center;
-}
-
-.mini-table th:last-child,
-.mini-table td:last-child {
-    text-align: right;
 }
 
 .mini-table tr:last-child td {
