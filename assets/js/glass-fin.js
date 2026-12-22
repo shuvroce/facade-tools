@@ -5,7 +5,7 @@
     const g2 = 6.1, g3 = 1.8, safety = 1.7;
     const form = document.getElementById("fin-form");
     const field = key => document.getElementById("fin-" + key);
-    const fmt = n => n.toFixed(1);
+    const fmt = n => n.toFixed(1).replace(/\.0$/, "");
 
     function calculate({ height: H, width: B, gap, wind, plies, ply, depth: d }) {
         if (![H, B, wind, plies, ply, d].every(v => v > 0 && Number.isFinite(v)) ||

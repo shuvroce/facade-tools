@@ -41,7 +41,7 @@ function checkFrame(height, width, wind, spans) {
 
 function initFrameCheck() {
     const get = id => document.getElementById('fc-' + id);
-    const format = (n, digits) => n.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    const format = (n, digits) => n.toLocaleString('en-US', { maximumFractionDigits: digits });
     const badge = (ok, label) => `<span class="status ${ok ? 'good' : 'bad'}">${label}</span>`;
     const ratio = n => badge(n <= 1, format(n, 2) + (n <= 1 ? ' Pass' : ' Fail'));
 
