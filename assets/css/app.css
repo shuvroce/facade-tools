@@ -761,6 +761,11 @@ select {
     text-align: center;
 }
 
+.mini-table th:last-child,
+.mini-table td:last-child {
+    text-align: right;
+}
+
 .mini-table tr:last-child td {
     border-bottom: 0;
 }
