@@ -1097,3 +1097,23 @@ select {
         flex-direction: column;
     }
 }
+
+#frame-check [hidden] { display: none; }
+#fc-results { margin-top: 18px; }
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+    gap: 14px;
+}
+#fc-summary > div {
+    padding: 14px;
+    background: var(--surface-3);
+    border-radius: 10px;
+    font-size: 13px;
+}
+#fc-summary strong { display: block; margin-top: 6px; font-size: 19px; }
+.fc-scroll { overflow-x: auto; margin-top: 16px; }
+.fc-scroll .mini-table :is(th, td) { padding: 9px 6px; white-space: nowrap; }
+.fc-scroll .status { font-variant-numeric: tabular-nums; }
+.fc-best { background: var(--good-soft); }
+.fc-best small { display: block; color: var(--good); font-weight: 700; }

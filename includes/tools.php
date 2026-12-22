@@ -31,6 +31,12 @@ $tools = [
         'icon' => 'glass',
     ],
     [
+        'slug' => 'frame-check',
+        'title' => 'Frame Check',
+        'short' => 'Compare aluminium and reinforced mullions for bending strength and deflection.',
+        'icon' => 'frame',
+    ],
+    [
         'slug' => 'glass-u-value',
         'title' => 'Glass U-Value',
         'short' => 'Centre-of-glass U-value using EN 673:2011 reference conditions.',
@@ -65,6 +71,7 @@ $tools = [
 function tool_icon(string $name): string
 {
     $paths = [
+        'frame' => '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 12h18"/>',
         'building' => '<path d="M3 21h18M6 21V3h12v18M9 7h6M9 11h6M9 15h6M10 21v-3h4v3"/>',
         'weight' => '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v3"/><path d="M10.5 15h3"/>',
         'convert' => '<path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/>',
