@@ -63,13 +63,11 @@
         field("sub").textContent = error ? "" : fmt(t) + " mm glass × " + fmt(input.depth) + " mm depth";
         field("details").hidden = Boolean(error);
         field("checks").innerHTML = error ? "" :
-            '<p class="note">Demand / provided or allowable value | utilization</p>' +
+            '<p class="note">Demand / provided or allowable value</p>' +
             checks.map(([label, demand, capacity, unit]) => {
                 const pass = demand < capacity;
-                return `<div class="kv-row"><span class="k">${label}<br>
-                    <span class="status ${pass ? "good" : "bad"}">${pass ? "PASS" : "FAIL"}</span></span>
-                    <span class="v">${fmt(demand)} / ${fmt(capacity)} ${unit}<br>
-                    ${fmt(demand / capacity * 100)}%</span></div>`;
+                return `<div class="kv-row"><span class="k">${label}</span>
+                    <span class="v">${fmt(demand)} / ${fmt(capacity)} ${unit} (${pass ? "OK" : "Revise"})</span></div>`;
             }).join("");
         field("values").innerHTML = error ? "" : values.map(([label, value, unit = ""]) =>
             `<div class="kv-row"><span class="k">${label}</span><span class="v">${fmt(value)} ${unit}</span></div>`
