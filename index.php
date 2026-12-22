@@ -14,7 +14,7 @@ require __DIR__ . '/includes/header.php';
             <span class="tool-icon"><?= tool_icon($tool['icon']) ?></span>
             <h2><?= htmlspecialchars($tool['title']) ?></h2>
             <p><?= htmlspecialchars($tool['short']) ?></p>
-            <span class="card-arrow">Open tool →</span>
+            <!-- <span class="card-arrow">Open tool →</span> -->
         </a>
     <?php endforeach; ?>
 </section>
