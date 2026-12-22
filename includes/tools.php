@@ -7,33 +7,9 @@ $tools = [
         'icon' => 'building',
     ],
     [
-        'slug' => 'weight',
-        'title' => 'Section Weight',
-        'short' => 'Mass and area for steel and aluminium sections.',
-        'icon' => 'weight',
-    ],
-    [
-        'slug' => 'merge-pdf',
-        'title' => 'Merge PDF',
-        'short' => 'Combine PDF files in your browser.',
-        'icon' => 'pdf',
-    ],
-    [
-        'slug' => 'unit-converter',
-        'title' => 'Unit Converter',
-        'short' => 'Convert engineering units quickly.',
-        'icon' => 'convert',
-    ],
-    [
         'slug' => 'glass-strength',
         'title' => 'Glass Check',
         'short' => 'Four-edge wind check for single, laminated and double glazing.',
-        'icon' => 'glass',
-    ],
-    [
-        'slug' => 'glass-fin',
-        'title' => 'Glass Fin',
-        'short' => 'Check fin thickness, depth, deflection and lateral-torsional buckling under wind.',
         'icon' => 'glass',
     ],
     [
@@ -41,6 +17,19 @@ $tools = [
         'title' => 'Frame Check',
         'short' => 'Compare aluminium and reinforced mullions for bending strength and deflection.',
         'icon' => 'frame',
+    ],
+    [
+        'slug' => 'rajuk-far',
+        'title' => 'Floor Area Ratio (FAR)',
+        'short' => 'Estimate residential floor area under RAJUK rules.',
+        'icon' => 'building',
+    ],
+
+    [
+        'slug' => 'glass-fin',
+        'title' => 'Glass Fin',
+        'short' => 'Check fin thickness, depth, deflection and lateral-torsional buckling under wind.',
+        'icon' => 'glass',
     ],
     [
         'slug' => 'glass-u-value',
@@ -60,17 +49,30 @@ $tools = [
         'short' => 'Typical solar and daylight performance.',
         'icon' => 'sun',
     ],
+
+    [
+        'slug' => 'weight',
+        'title' => 'Section Weight',
+        'short' => 'Mass and area for steel and aluminium sections.',
+        'icon' => 'weight',
+    ],
+    [
+        'slug' => 'merge-pdf',
+        'title' => 'Merge PDF',
+        'short' => 'Combine PDF files in your browser.',
+        'icon' => 'pdf',
+    ],
+    [
+        'slug' => 'unit-converter',
+        'title' => 'Unit Converter',
+        'short' => 'Convert engineering units quickly.',
+        'icon' => 'convert',
+    ],
     [
         'slug' => 'thermal-movement',
         'title' => 'Thermal Movement',
         'short' => 'Expansion and contraction of materials.',
         'icon' => 'expand',
-    ],
-    [
-        'slug' => 'rajuk-far',
-        'title' => 'Floor Area Ratio (FAR)',
-        'short' => 'Estimate residential floor area under RAJUK rules.',
-        'icon' => 'building',
     ]
 ];
 
