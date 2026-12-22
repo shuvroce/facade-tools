@@ -744,19 +744,19 @@ select {
 .mini-table td {
     padding: 5px 0;
     border-bottom: 1px solid var(--border);
-    /* text-align: right; */
+    text-align: center;
 }
 
-/* .mini-table th:first-child,
+.mini-table th:first-child,
 .mini-table td:first-child {
     text-align: left;
-} */
+}
 
 .mini-table th {
     color: var(--muted-2);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    /* letter-spacing: 0.04em; */
     /* text-transform: uppercase; */
     text-align: center;
 }
