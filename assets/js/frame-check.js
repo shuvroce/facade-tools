@@ -18,13 +18,20 @@ function checkFrame(height, width, wind, spans) {
     const rows = frameProfiles.flatMap(al => [null, ...al.steel].map(steel => {
         const steelIx = steel ? 3 * steel.ix : 0;
         const ix = al.ix + steelIx;
-        const aluminiumRatio = moment * (al.ix / ix) / al.capacity;
-        const steelRatio = steel ? moment * (steelIx / ix) / steel.capacity : 0;
-        const strength = Math.max(aluminiumRatio, steelRatio);
+        function component(material, profile, transformedIx, density) {
+            const share = moment * (transformedIx / ix);
+            return {
+                material, name: profile.name, weight: density * profile.area / 1e6,
+                share, capacity: profile.capacity, ratio: share / profile.capacity
+            };
+        }
+        const parts = [component('Aluminium', al, al.ix, 2710)];
+        if (steel) parts.push(component('Steel', steel, steelIx, 7850));
+        const strength = Math.max(...parts.map(part => part.ratio));
         const deflection = required / ix;
-        const weight = (2710 * al.area + (steel ? 7850 * steel.area : 0)) / 1e6;
+        const weight = parts.reduce((sum, part) => sum + part.weight, 0);
         return {
-            name: al.name, steel: steel?.name, depth: parseFloat(al.name.slice(2)),
+            parts, steel: steel?.name, depth: parseFloat(al.name.slice(2)),
             weight, ix, strength, deflection,
             status: strength <= 1 && deflection <= 1 ? 'Pass' : 'Fail'
         };
@@ -36,7 +43,7 @@ function initFrameCheck() {
     const get = id => document.getElementById('fc-' + id);
     const format = (n, digits) => n.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits });
     const badge = (ok, label) => `<span class="status ${ok ? 'good' : 'bad'}">${label}</span>`;
-    const ratio = n => badge(n <= 1, format(n, 3) + (n <= 1 ? ' Pass' : ' Fail'));
+    const ratio = n => badge(n <= 1, format(n, 2) + (n <= 1 ? ' Pass' : ' Fail'));
 
     function render() {
         const single = get('type').value === 'single';
@@ -54,7 +61,7 @@ function initFrameCheck() {
 
         const { moment, required, limit, rows } = result;
         get('summary').innerHTML = `
-            <div>Maximum design moment<strong>${format(moment, 4)} kN·m</strong></div>
+            <div>Maximum design moment<strong>${format(moment, 2)} kN·m</strong></div>
             <div>Required Ix<strong>${format(Math.ceil(required), 0)} mm⁴</strong></div>
             <div>Allowable deflection<strong>${format(limit, 2)} mm</strong></div>`;
         get('method').textContent = `AISC 14th ed., Table 3-23, case ${frameCases[spans].reference}. Deflection limit ${height < 4100 ? 'L/175' : 'L/240 + 6.35 mm'}. Required Ix rounded up for display.`;
@@ -71,12 +78,22 @@ function initFrameCheck() {
         get('rows').innerHTML = visible.map(row => {
             const pass = row.status === 'Pass';
             const lightest = pass && row.weight === best;
-            return `<tr class="${lightest ? 'fc-best' : ''}">
-                <td>${row.name}${lightest ? '<small>Lightest passing</small>' : ''}</td>
-                <td>${row.steel || '—'}</td><td>${format(row.weight, 2)}</td><td>${format(row.ix, 1)}</td>
-                <td>${ratio(row.strength)}</td><td>${ratio(row.deflection)}</td><td>${badge(pass, row.status)}</td>
-            </tr>`;
-        }).join('') || '<tr><td colspan="7">No profiles match these filters.</td></tr>';
+            const span = row.parts.length;
+            const shared = `
+                <td rowspan="${span}">${format(row.weight, 2)}</td>
+                <td rowspan="${span}">${format(row.ix, 2)}</td>
+                <td rowspan="${span}">${ratio(row.deflection)}</td>
+                <td rowspan="${span}">${badge(pass, row.status)}${lightest ? '<small>Lightest passing</small>' : ''}</td>`;
+            return row.parts.map((part, index) => `
+                <tr class="${lightest ? 'fc-best' : ''}">
+                    <td>${part.name}<small class="fc-material">${part.material}</small></td>
+                    <td>${format(part.weight, 2)}</td>
+                    <td>${format(part.share, 2)}</td>
+                    <td>${format(part.capacity, 2)}</td>
+                    <td>${ratio(part.ratio)}</td>
+                    ${index === 0 ? shared : ''}
+                </tr>`).join('');
+        }).join('') || '<tr><td colspan="9">No profiles match these filters.</td></tr>';
     }
 
     document.getElementById('frame-check').addEventListener('input', render);

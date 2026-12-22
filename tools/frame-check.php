@@ -36,7 +36,12 @@ require __DIR__ . '/../includes/header.php';
                 <div class="field"><label for="fc-sort">Sort ascending by</label><select id="fc-sort"><option value="weight">Weight</option><option value="depth">Depth</option><option value="strength">Strength D/C</option><option value="deflection">Deflection D/C</option></select></div>
             </div>
             <div class="fc-scroll" tabindex="0">
-                <table class="mini-table"><thead><tr><th>Mullion</th><th>Reinforcement</th><th>kg/m</th><th>Effective Ix (mm⁴)</th><th>Strength D/C</th><th>Deflection D/C</th><th>Overall</th></tr></thead>
+                <table class="mini-table">
+                    <thead><tr>
+                        <th>Profile</th><th>Weight<br>kg/m</th><th>Shared moment<br>kN·m</th>
+                        <th>Moment capacity<br>φMn (kN·m)</th><th>Strength<br>D/C</th>
+                        <th>Total weight<br>kg/m</th><th>Effective Ix<br>mm⁴</th><th>Deflection<br>D/C</th><th>Overall</th>
+                    </tr></thead>
                     <tbody id="fc-rows"></tbody>
                 </table>
             </div>
