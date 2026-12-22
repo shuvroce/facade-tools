@@ -19,7 +19,7 @@ require __DIR__ . '/../includes/header.php';
                     <select id="fc-spans"><option>2</option><option>3</option><option>4</option></select>
                 </div>
                 <div class="field"><label for="fc-height">Floor height (mm)</label><input id="fc-height" type="number" value="3350" step="any" required></div>
-                <div class="field"><label for="fc-width">Tributary width (mm)</label><input id="fc-width" type="number" value="2000" step="any" required></div>
+                <div class="field"><label for="fc-width">Tributary width (mm)</label><input id="fc-width" type="number" value="1250" step="any" required></div>
                 <div class="field"><label for="fc-wind">Unfactored wind (kPa)</label><input id="fc-wind" type="number" value="2.6" step="any" required></div>
             </div>
             <p class="note">Enter the wind pressure magnitude. Strength uses 1.6W and deflection uses 0.7W. Count only spans continuous between moment releases, with the same section and load throughout.</p>
@@ -45,7 +45,7 @@ require __DIR__ . '/../includes/header.php';
                     <tbody id="fc-rows"></tbody>
                 </table>
             </div>
-            <p class="note">Both demand/capacity ratios must be ≤ 1 before rounding. Reinforced profiles assume full stiffness sharing with effective Ix = Ia + 3Is. Strength uses the larger of the aluminium and steel ratios. Verify reinforcement attachment and continuity separately.</p>
+            <p class="note">Both demand/capacity ratios must be ≤ 1 before rounding. Reinforced profiles assume full stiffness sharing with effective I<sub>x</sub> = I<sub>a</sub> + 3I<suv>s</suv>. Strength uses the larger of the aluminium and steel ratios. Verify reinforcement attachment and continuity separately.</p>
         </div>
     </section>
 </div>
