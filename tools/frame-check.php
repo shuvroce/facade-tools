@@ -38,14 +38,14 @@ require __DIR__ . '/../includes/header.php';
             <div class="fc-scroll" tabindex="0">
                 <table class="mini-table">
                     <thead><tr>
-                        <th>Profile</th><th>Weight<br>kg/m</th><th>Shared moment<br>kN·m</th>
-                        <th>Moment capacity<br>φMn (kN·m)</th><th>Strength<br>D/C</th>
+                        <th>Profile</th><th>Weight<br>kg/m</th><th>Shared moment<br>kNm</th>
+                        <th>Moment capacity<br>φMn (kNm)</th><th>Strength<br>D/C</th>
                         <th>Total weight<br>kg/m</th><th>Effective Ix<br>mm⁴</th><th>Deflection<br>D/C</th><th>Overall</th>
                     </tr></thead>
                     <tbody id="fc-rows"></tbody>
                 </table>
             </div>
-            <p class="note">Both demand/capacity ratios must be ≤ 1 before rounding. Reinforced profiles assume full stiffness sharing with effective I<sub>x</sub> = I<sub>a</sub> + 3I<suv>s</suv>. Strength uses the larger of the aluminium and steel ratios. Verify reinforcement attachment and continuity separately.</p>
+            <p class="note">Both demand/capacity ratios must be ≤ 1 before rounding. Reinforced profiles assume full stiffness sharing with effective I<sub>x</sub> = I<sub>a</sub> + 3I<sub>s</sub>. Strength uses the larger of the aluminium and steel ratios. Verify reinforcement attachment and continuity separately.</p>
         </div>
     </section>
 </div>

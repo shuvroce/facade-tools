@@ -61,8 +61,8 @@ function initFrameCheck() {
 
         const { moment, required, limit, rows } = result;
         get('summary').innerHTML = `
-            <div>Maximum design moment<strong>${format(moment, 2)} kN·m</strong></div>
-            <div>Required Ix<strong>${format(Math.ceil(required), 0)} mm⁴</strong></div>
+            <div>Maximum design moment<strong>${format(moment, 2)} kNm</strong></div>
+            <div>Required I<sub>x</sub><strong>${format(Math.ceil(required), 0)} mm⁴</strong></div>
             <div>Allowable deflection<strong>${format(limit, 2)} mm</strong></div>`;
         get('method').textContent = `AISC 14th ed., Table 3-23, case ${frameCases[spans].reference}. Deflection limit ${height < 4100 ? 'L/175' : 'L/240 + 6.35 mm'}. Required Ix rounded up for display.`;
 

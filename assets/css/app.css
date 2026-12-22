@@ -310,7 +310,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 178px;
+    min-height: 185px;
     padding: 20px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
