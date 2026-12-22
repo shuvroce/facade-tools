@@ -103,7 +103,7 @@ $fieldNotes = [
                         </select>
                     </div>
                     <div class="field">
-                        <label for="wind-internal">Internal pressure coefficient, |GCpi|</label>
+                        <label for="wind-internal">Internal pressure coefficient, ±GCpi</label>
                         <input id="wind-internal" name="internal" type="number" step="any" min="0" value="0.18" required readonly>
                     </div>
                 </div>

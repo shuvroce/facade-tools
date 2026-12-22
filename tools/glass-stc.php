@@ -60,7 +60,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
         <div class="result-body">
             <div class="kv" id="stc-kv"></div>
-            <p class="note" style="margin-top:14px">Indicative estimate from surface mass and glazing corrections. Lab-tested values govern.</p>
+            <p class="note" style="margin-top:14px"><strong>Approximate STC value</strong> from surface mass and glazing corrections. Lab-tested values govern.</p>
         </div>
     </aside>
 </div>
