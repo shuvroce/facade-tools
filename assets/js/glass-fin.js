@@ -67,8 +67,9 @@
             checks.map(([label, demand, capacity, unit]) => {
                 const pass = demand < capacity;
                 return `<div class="kv-row"><span class="k">${label}<br>
+                    <span class="status ${pass ? "good" : "bad"}">${pass ? "PASS" : "FAIL"}</span></span>
                     <span class="v">${fmt(demand)} / ${fmt(capacity)} ${unit}<br>
-                    (${pass ? "good" : "bad"}">${pass ? "OK" : "REVISE"})</span></div>`;
+                    ${fmt(demand / capacity * 100)}%</span></div>`;
             }).join("");
         field("values").innerHTML = error ? "" : values.map(([label, value, unit = ""]) =>
             `<div class="kv-row"><span class="k">${label}</span><span class="v">${fmt(value)} ${unit}</span></div>`
